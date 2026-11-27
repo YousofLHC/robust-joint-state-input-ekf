@@ -1,0 +1,22 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Generated logs and auxiliary files
+*.log
+*.err
+*.aux
+*.out
+*.synctex.gz
+texput.log
+
+# Editor and local tooling
+.kilo/
+.vscode/
+.idea/
+*.swp
+
+# OS files
+Thumbs.db
+Desktop.ini

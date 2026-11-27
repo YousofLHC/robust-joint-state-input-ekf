@@ -1,0 +1,743 @@
+
+[pos_rmse] RJSI-EKF vs Huber-EKF: within-baseline Holm diagnostic 40/55 scenarios
+  Step                     imp=  -0.36%  dz=-0.22 win=0.17 p=2.3e-01 holm=1.0e+00  
+  Sinusoid                 imp=  -0.03%  dz=-0.28 win=0.33 p=1.4e-01 holm=1.0e+00  
+  Exp-Tanh                 imp=  -0.05%  dz=-0.28 win=0.40 p=1.3e-01 holm=1.0e+00  
+  RandomWalk               imp=  -0.18%  dz=-1.52 win=0.07 p=3.5e-09 holm=1.4e-07 *
+  Chirp                    imp=  -0.03%  dz=-0.27 win=0.37 p=1.5e-01 holm=1.0e+00  
+  Multi-Step               imp=  -0.12%  dz=-0.63 win=0.13 p=1.7e-03 holm=3.1e-02 *
+  Abrupt                   imp=  -0.25%  dz=-1.23 win=0.10 p=2.0e-07 holm=6.6e-06 *
+  PulseTrain               imp=  -0.07%  dz=-0.64 win=0.27 p=1.5e-03 holm=2.9e-02 *
+  HighNoiseSpeed           imp= +10.02%  dz=+3.51 win=1.00 p=4.7e-18 holm=2.3e-16 *
+  SpeedOutage              imp=  +0.76%  dz=+0.80 win=0.73 p=1.5e-04 holm=3.2e-03 *
+  SpeedDegrad              imp=  -0.22%  dz=-0.30 win=0.30 p=1.1e-01 holm=1.0e+00  
+  NoSpeed                  imp=  +3.74%  dz=+1.27 win=0.90 p=1.1e-07 holm=3.9e-06 *
+  GainMismatch             imp=  -0.02%  dz=-0.24 win=0.40 p=2.0e-01 holm=1.0e+00  
+  NoSpeed-Glitch           imp=  +6.91%  dz=+1.15 win=0.97 p=6.8e-07 holm=2.1e-05 *
+  RoughPos-Glitch          imp= +11.04%  dz=+1.01 win=1.00 p=5.4e-06 holm=1.5e-04 *
+  VelDrop-Glitch           imp=  -0.08%  dz=-0.13 win=0.47 p=4.8e-01 holm=1.0e+00  
+  MeasOutage               imp=  +8.54%  dz=+0.25 win=0.57 p=1.9e-01 holm=1.0e+00  
+  HighNoise-Glitch         imp=  +7.77%  dz=+2.97 win=1.00 p=4.2e-16 holm=2.0e-14 *
+  GlitchBurst              imp=  -1.47%  dz=-0.60 win=0.07 p=2.6e-03 holm=4.5e-02 *
+  Bias-Fault               imp=  -0.30%  dz=-1.19 win=0.10 p=3.9e-07 holm=1.3e-05 *
+  Bias-Fault-Glitch        imp=  -0.33%  dz=-1.45 win=0.10 p=9.6e-09 holm=3.5e-07 *
+  Ramp-Drift               imp=  -0.19%  dz=-1.40 win=0.03 p=1.9e-08 holm=6.7e-07 *
+  NoSpeed-MS               imp=  +8.96%  dz=+1.50 win=1.00 p=4.7e-09 holm=1.8e-07 *
+  NoSpeed-Chirp            imp=  -0.41%  dz=-0.34 win=0.33 p=7.1e-02 holm=9.9e-01  
+  NoSpeed-OU               imp=  +5.94%  dz=+0.92 win=0.97 p=2.2e-05 holm=5.5e-04 *
+  NoSpeed-BiasFault        imp= +16.33%  dz=+5.95 win=1.00 p=2.2e-24 holm=1.2e-22 *
+  NoSpeed-RampDrift        imp= +16.38%  dz=+5.32 win=1.00 p=5.0e-23 holm=2.6e-21 *
+  RoughPos-Clean           imp= +11.59%  dz=+1.54 win=1.00 p=2.6e-09 holm=1.1e-07 *
+  NoSpeed-Large            imp= +33.51%  dz=+4.31 win=1.00 p=1.7e-20 holm=8.8e-19 *
+  NoSpeed-Glitch1          imp=  +7.68%  dz=+1.01 win=0.97 p=6.0e-06 holm=1.6e-04 *
+  NoSpeed-Glitch5          imp=  +5.96%  dz=+1.08 win=1.00 p=1.9e-06 holm=5.6e-05 *
+  NoSpeed-Glitch10         imp=  +2.47%  dz=+0.74 win=0.90 p=3.6e-04 holm=7.2e-03 *
+  NoSpeed-Bursts           imp=  -0.74%  dz=-0.12 win=0.50 p=5.1e-01 holm=1.0e+00  
+  NoSpeed-StudentT         imp= +11.06%  dz=+1.53 win=1.00 p=3.0e-09 holm=1.2e-07 *
+  WindGust-Glitch          imp=  +4.12%  dz=+0.89 win=0.80 p=3.8e-05 holm=9.0e-04 *
+  GainDrift-NoSpeed        imp= +10.18%  dz=+1.87 win=1.00 p=3.7e-11 holm=1.6e-09 *
+  Drag-NoSpeed             imp=  +4.73%  dz=+0.81 win=0.93 p=1.3e-04 holm=2.8e-03 *
+  Mismatch-Combo           imp=  +4.60%  dz=+0.95 win=0.97 p=1.4e-05 holm=3.5e-04 *
+  Sustained-NoOutage       imp= +30.12%  dz=+10.37 win=1.00 p=2.8e-31 holm=1.5e-29 *
+  Outage-L2                imp= +32.86%  dz=+4.68 win=1.00 p=2.4e-28 holm=1.3e-26 *
+  Outage-L4                imp= +27.22%  dz=+1.95 win=0.97 p=4.9e-15 holm=2.3e-13 *
+  Outage-L6                imp= +22.53%  dz=+1.49 win=0.97 p=1.5e-11 holm=6.4e-10 *
+  Outage-L8                imp= +18.96%  dz=+1.15 win=0.88 p=9.6e-09 holm=3.5e-07 *
+  Outage after input step  imp= +14.83%  dz=+1.08 win=0.90 p=2.1e-06 holm=6.1e-05 *
+  Drop20                   imp=  -0.29%  dz=-0.37 win=0.20 p=5.2e-02 holm=7.9e-01  
+  Drop40                   imp=  -0.08%  dz=-0.23 win=0.40 p=2.2e-01 holm=1.0e+00  
+  Drop60                   imp=  +0.01%  dz=+0.01 win=0.47 p=9.7e-01 holm=1.0e+00  
+  Drop80                   imp=  +1.02%  dz=+0.84 win=0.87 p=8.0e-05 holm=1.8e-03 *
+  SpeedNoise-0.1           imp=  -0.05%  dz=-0.06 win=0.50 p=7.4e-01 holm=1.0e+00  
+  SpeedNoise-1             imp=  +5.34%  dz=+2.29 win=1.00 p=3.2e-13 holm=1.5e-11 *
+  SpeedNoise-16            imp= +12.77%  dz=+4.08 win=1.00 p=7.9e-20 holm=3.9e-18 *
+  MagGlitch-025            imp=  -2.46%  dz=-1.72 win=0.07 p=2.4e-10 holm=1.0e-08 *
+  MagGlitch-05             imp=  -0.57%  dz=-0.28 win=0.40 p=1.3e-01 holm=1.0e+00  
+  MagGlitch-15             imp= +17.81%  dz=+2.24 win=1.00 p=5.3e-13 holm=2.4e-11 *
+  Combined-stress          imp= +14.07%  dz=+0.50 win=0.68 p=2.8e-03 holm=4.5e-02 *
+
+[pos_rmse] RJSI-EKF vs EKF: within-baseline Holm diagnostic 50/55 scenarios
+  Step                     imp=  -2.19%  dz=-0.88 win=0.00 p=4.3e-05 holm=3.4e-04 *
+  Sinusoid                 imp=  -1.72%  dz=-1.60 win=0.07 p=1.1e-09 holm=2.1e-08 *
+  Exp-Tanh                 imp=  -1.79%  dz=-1.88 win=0.00 p=3.3e-11 holm=8.6e-10 *
+  RandomWalk               imp=  -1.90%  dz=-1.75 win=0.03 p=1.8e-10 holm=3.8e-09 *
+  Chirp                    imp=  -1.77%  dz=-2.02 win=0.00 p=6.6e-12 holm=1.9e-10 *
+  Multi-Step               imp=  -1.81%  dz=-1.84 win=0.00 p=5.4e-11 holm=1.2e-09 *
+  Abrupt                   imp=  -1.50%  dz=-1.40 win=0.07 p=1.8e-08 holm=2.5e-07 *
+  PulseTrain               imp=  -2.12%  dz=-1.92 win=0.00 p=2.1e-11 holm=5.6e-10 *
+  HighNoiseSpeed           imp=  +3.93%  dz=+1.86 win=0.93 p=4.3e-11 holm=1.0e-09 *
+  SpeedOutage              imp=  -1.68%  dz=-1.32 win=0.03 p=5.8e-08 holm=6.9e-07 *
+  SpeedDegrad              imp=  -1.92%  dz=-1.69 win=0.03 p=3.6e-10 holm=7.1e-09 *
+  NoSpeed                  imp=  -0.39%  dz=-0.18 win=0.40 p=3.2e-01 holm=1.0e+00  
+  GainMismatch             imp=  -2.05%  dz=-1.87 win=0.03 p=3.6e-11 holm=9.0e-10 *
+  NoSpeed-Glitch           imp= +20.92%  dz=+4.36 win=1.00 p=1.3e-20 holm=5.5e-19 *
+  RoughPos-Glitch          imp= +20.28%  dz=+4.20 win=1.00 p=3.7e-20 holm=1.5e-18 *
+  VelDrop-Glitch           imp= +19.24%  dz=+5.11 win=1.00 p=1.5e-22 holm=7.0e-21 *
+  MeasOutage               imp=  +8.06%  dz=+0.23 win=0.57 p=2.1e-01 holm=1.0e+00  
+  HighNoise-Glitch         imp= +20.87%  dz=+6.56 win=1.00 p=1.4e-25 holm=7.1e-24 *
+  GlitchBurst              imp= +22.73%  dz=+2.42 win=0.97 p=7.5e-14 holm=2.5e-12 *
+  Bias-Fault               imp=  -1.62%  dz=-1.47 win=0.03 p=6.6e-09 holm=1.1e-07 *
+  Bias-Fault-Glitch        imp= +21.11%  dz=+5.78 win=1.00 p=4.8e-24 holm=2.4e-22 *
+  Ramp-Drift               imp=  -2.11%  dz=-2.60 win=0.00 p=1.2e-14 holm=4.4e-13 *
+  NoSpeed-MS               imp=  +3.25%  dz=+0.75 win=0.83 p=2.9e-04 holm=2.0e-03 *
+  NoSpeed-Chirp            imp=  -2.87%  dz=-2.12 win=0.03 p=2.0e-12 holm=6.3e-11 *
+  NoSpeed-OU               imp=  +0.91%  dz=+0.20 win=0.53 p=2.9e-01 holm=1.0e+00  
+  NoSpeed-BiasFault        imp=  +9.09%  dz=+4.26 win=1.00 p=2.5e-20 holm=1.0e-18 *
+  NoSpeed-RampDrift        imp=  +9.31%  dz=+3.68 win=1.00 p=1.3e-18 holm=5.4e-17 *
+  RoughPos-Clean           imp=  +5.02%  dz=+1.17 win=0.90 p=5.0e-07 holm=5.4e-06 *
+  NoSpeed-Large            imp= +20.35%  dz=+3.68 win=1.00 p=1.3e-18 holm=5.4e-17 *
+  NoSpeed-Glitch1          imp= +13.95%  dz=+3.15 win=1.00 p=8.3e-17 holm=3.2e-15 *
+  NoSpeed-Glitch5          imp= +31.93%  dz=+9.51 win=1.00 p=3.3e-30 holm=1.8e-28 *
+  NoSpeed-Glitch10         imp= +38.04%  dz=+13.30 win=1.00 p=2.1e-34 holm=1.2e-32 *
+  NoSpeed-Bursts           imp= +17.21%  dz=+2.26 win=0.97 p=4.3e-13 holm=1.4e-11 *
+  NoSpeed-StudentT         imp= +12.96%  dz=+3.03 win=1.00 p=2.5e-16 holm=9.1e-15 *
+  WindGust-Glitch          imp= +18.89%  dz=+5.38 win=1.00 p=3.7e-23 holm=1.8e-21 *
+  GainDrift-NoSpeed        imp=  +4.53%  dz=+0.97 win=0.90 p=1.0e-05 holm=1.0e-04 *
+  Drag-NoSpeed             imp=  +0.81%  dz=+0.19 win=0.60 p=3.1e-01 holm=1.0e+00  
+  Mismatch-Combo           imp= +20.98%  dz=+5.29 win=1.00 p=6.0e-23 holm=2.8e-21 *
+  Sustained-NoOutage       imp= +20.11%  dz=+7.57 win=1.00 p=2.3e-27 holm=1.2e-25 *
+  Outage-L2                imp= +27.10%  dz=+3.76 win=1.00 p=7.9e-25 holm=4.0e-23 *
+  Outage-L4                imp= +25.24%  dz=+1.85 win=0.97 p=2.5e-14 holm=8.4e-13 *
+  Outage-L6                imp= +21.53%  dz=+1.38 win=0.97 p=1.1e-10 holm=2.4e-09 *
+  Outage-L8                imp= +18.45%  dz=+1.11 win=0.88 p=2.0e-08 holm=2.7e-07 *
+  Outage after input step  imp= +13.21%  dz=+0.90 win=0.80 p=2.9e-05 holm=2.6e-04 *
+  Drop20                   imp=  -2.08%  dz=-1.54 win=0.03 p=2.7e-09 holm=4.9e-08 *
+  Drop40                   imp=  -2.02%  dz=-2.11 win=0.00 p=2.3e-12 holm=6.9e-11 *
+  Drop60                   imp=  -1.77%  dz=-1.47 win=0.10 p=7.5e-09 holm=1.1e-07 *
+  Drop80                   imp=  -1.75%  dz=-1.51 win=0.07 p=4.0e-09 holm=6.8e-08 *
+  SpeedNoise-0.1           imp=  -2.36%  dz=-2.00 win=0.00 p=8.2e-12 holm=2.3e-10 *
+  SpeedNoise-1             imp=  +0.43%  dz=+0.23 win=0.53 p=2.1e-01 holm=1.0e+00  
+  SpeedNoise-16            imp=  +6.09%  dz=+2.60 win=1.00 p=1.3e-14 holm=4.4e-13 *
+  MagGlitch-025            imp= +18.25%  dz=+5.00 win=1.00 p=2.9e-22 holm=1.3e-20 *
+  MagGlitch-05             imp= +19.67%  dz=+5.33 win=1.00 p=4.7e-23 holm=2.2e-21 *
+  MagGlitch-15             imp= +23.68%  dz=+4.49 win=1.00 p=5.7e-21 holm=2.5e-19 *
+  Combined-stress          imp= +16.37%  dz=+0.60 win=0.68 p=4.7e-04 holm=2.8e-03 *
+
+[pos_rmse] RJSI-EKF vs UKF: within-baseline Holm diagnostic 51/55 scenarios
+  Step                     imp=  -2.83%  dz=-1.03 win=0.00 p=4.0e-06 holm=3.2e-05 *
+  Sinusoid                 imp=  -2.32%  dz=-1.61 win=0.03 p=1.1e-09 holm=2.1e-08 *
+  Exp-Tanh                 imp=  -2.17%  dz=-2.27 win=0.00 p=3.6e-13 holm=1.1e-11 *
+  RandomWalk               imp=  -2.73%  dz=-2.03 win=0.00 p=5.4e-12 holm=1.4e-10 *
+  Chirp                    imp=  -2.38%  dz=-1.85 win=0.03 p=5.0e-11 holm=1.2e-09 *
+  Multi-Step               imp=  -2.18%  dz=-1.92 win=0.00 p=2.1e-11 holm=5.5e-10 *
+  Abrupt                   imp=  -2.20%  dz=-1.49 win=0.03 p=5.4e-09 holm=1.0e-07 *
+  PulseTrain               imp=  -2.46%  dz=-1.76 win=0.00 p=1.6e-10 holm=3.3e-09 *
+  HighNoiseSpeed           imp=  +5.11%  dz=+2.33 win=1.00 p=2.0e-13 holm=6.4e-12 *
+  SpeedOutage              imp=  -1.74%  dz=-1.21 win=0.10 p=2.8e-07 holm=3.4e-06 *
+  SpeedDegrad              imp=  -2.62%  dz=-1.48 win=0.07 p=6.2e-09 holm=1.1e-07 *
+  NoSpeed                  imp=  -0.27%  dz=-0.13 win=0.47 p=4.9e-01 holm=7.1e-01  
+  GainMismatch             imp=  -2.51%  dz=-1.76 win=0.07 p=1.5e-10 holm=3.2e-09 *
+  NoSpeed-Glitch           imp= +21.01%  dz=+4.45 win=1.00 p=7.3e-21 holm=3.0e-19 *
+  RoughPos-Glitch          imp= +20.44%  dz=+4.68 win=1.00 p=1.8e-21 holm=7.9e-20 *
+  VelDrop-Glitch           imp= +18.82%  dz=+4.86 win=1.00 p=6.3e-22 holm=2.8e-20 *
+  MeasOutage               imp= +15.02%  dz=+0.39 win=0.60 p=3.9e-02 holm=1.6e-01  
+  HighNoise-Glitch         imp= +21.32%  dz=+6.64 win=1.00 p=9.5e-26 holm=4.9e-24 *
+  GlitchBurst              imp= +22.29%  dz=+2.32 win=0.97 p=2.1e-13 holm=6.7e-12 *
+  Bias-Fault               imp=  -2.26%  dz=-1.46 win=0.07 p=7.9e-09 holm=1.3e-07 *
+  Bias-Fault-Glitch        imp= +20.51%  dz=+5.65 win=1.00 p=9.4e-24 holm=4.7e-22 *
+  Ramp-Drift               imp=  -2.53%  dz=-2.73 win=0.00 p=3.6e-15 holm=1.2e-13 *
+  NoSpeed-MS               imp=  +3.62%  dz=+0.82 win=0.87 p=1.1e-04 holm=5.3e-04 *
+  NoSpeed-Chirp            imp=  -2.88%  dz=-2.10 win=0.03 p=2.6e-12 holm=7.3e-11 *
+  NoSpeed-OU               imp=  +0.90%  dz=+0.19 win=0.50 p=3.2e-01 holm=7.1e-01  
+  NoSpeed-BiasFault        imp= +10.09%  dz=+4.57 win=1.00 p=3.6e-21 holm=1.5e-19 *
+  NoSpeed-RampDrift        imp= +10.29%  dz=+3.93 win=1.00 p=2.2e-19 holm=8.8e-18 *
+  RoughPos-Clean           imp=  +6.16%  dz=+1.07 win=0.93 p=2.2e-06 holm=2.2e-05 *
+  NoSpeed-Large            imp= +21.19%  dz=+3.88 win=1.00 p=3.1e-19 holm=1.2e-17 *
+  NoSpeed-Glitch1          imp= +14.03%  dz=+3.31 win=1.00 p=2.2e-17 holm=8.5e-16 *
+  NoSpeed-Glitch5          imp= +31.98%  dz=+9.47 win=1.00 p=3.8e-30 holm=2.0e-28 *
+  NoSpeed-Glitch10         imp= +37.97%  dz=+13.21 win=1.00 p=2.6e-34 holm=1.4e-32 *
+  NoSpeed-Bursts           imp= +17.43%  dz=+2.33 win=0.97 p=2.0e-13 holm=6.4e-12 *
+  NoSpeed-StudentT         imp= +13.62%  dz=+2.72 win=1.00 p=4.0e-15 holm=1.4e-13 *
+  WindGust-Glitch          imp= +18.88%  dz=+5.32 win=1.00 p=5.0e-23 holm=2.4e-21 *
+  GainDrift-NoSpeed        imp=  +4.95%  dz=+1.04 win=0.93 p=3.5e-06 holm=3.1e-05 *
+  Drag-NoSpeed             imp=  +0.95%  dz=+0.22 win=0.63 p=2.4e-01 holm=7.1e-01  
+  Mismatch-Combo           imp= +21.03%  dz=+5.31 win=1.00 p=5.4e-23 holm=2.6e-21 *
+  Sustained-NoOutage       imp= +21.35%  dz=+7.92 win=1.00 p=6.3e-28 holm=3.3e-26 *
+  Outage-L2                imp= +29.73%  dz=+4.08 win=1.00 p=4.1e-26 holm=2.1e-24 *
+  Outage-L4                imp= +29.44%  dz=+2.10 win=0.97 p=4.7e-16 holm=1.7e-14 *
+  Outage-L6                imp= +26.70%  dz=+1.69 win=1.00 p=4.0e-13 holm=1.2e-11 *
+  Outage-L8                imp= +24.04%  dz=+1.40 win=0.88 p=7.2e-11 holm=1.7e-09 *
+  Outage after input step  imp= +19.02%  dz=+1.13 win=0.83 p=1.0e-06 holm=1.1e-05 *
+  Drop20                   imp=  -2.60%  dz=-1.32 win=0.03 p=6.1e-08 holm=7.9e-07 *
+  Drop40                   imp=  -2.46%  dz=-1.83 win=0.07 p=6.2e-11 holm=1.5e-09 *
+  Drop60                   imp=  -2.07%  dz=-1.41 win=0.10 p=1.5e-08 holm=2.3e-07 *
+  Drop80                   imp=  -1.88%  dz=-1.43 win=0.10 p=1.2e-08 holm=1.8e-07 *
+  SpeedNoise-0.1           imp=  -2.19%  dz=-1.37 win=0.03 p=2.8e-08 holm=3.9e-07 *
+  SpeedNoise-1             imp=  +1.82%  dz=+0.89 win=0.83 p=3.5e-05 holm=2.4e-04 *
+  SpeedNoise-16            imp=  +7.07%  dz=+2.92 win=1.00 p=6.6e-16 holm=2.4e-14 *
+  MagGlitch-025            imp= +18.23%  dz=+4.98 win=1.00 p=3.2e-22 holm=1.5e-20 *
+  MagGlitch-05             imp= +19.69%  dz=+5.30 win=1.00 p=5.6e-23 holm=2.6e-21 *
+  MagGlitch-15             imp= +23.97%  dz=+4.46 win=1.00 p=7.0e-21 holm=2.9e-19 *
+  Combined-stress          imp= +20.37%  dz=+0.71 win=0.70 p=6.3e-05 holm=3.8e-04 *
+
+[pos_rmse] RJSI-EKF vs SR-UKF: within-baseline Holm diagnostic 51/55 scenarios
+  Step                     imp=  -2.83%  dz=-1.03 win=0.00 p=4.0e-06 holm=3.2e-05 *
+  Sinusoid                 imp=  -2.32%  dz=-1.61 win=0.03 p=1.1e-09 holm=2.1e-08 *
+  Exp-Tanh                 imp=  -2.17%  dz=-2.27 win=0.00 p=3.6e-13 holm=1.1e-11 *
+  RandomWalk               imp=  -2.73%  dz=-2.03 win=0.00 p=5.4e-12 holm=1.4e-10 *
+  Chirp                    imp=  -2.38%  dz=-1.85 win=0.03 p=5.0e-11 holm=1.2e-09 *
+  Multi-Step               imp=  -2.18%  dz=-1.92 win=0.00 p=2.1e-11 holm=5.5e-10 *
+  Abrupt                   imp=  -2.20%  dz=-1.49 win=0.03 p=5.4e-09 holm=1.0e-07 *
+  PulseTrain               imp=  -2.46%  dz=-1.76 win=0.00 p=1.6e-10 holm=3.3e-09 *
+  HighNoiseSpeed           imp=  +5.11%  dz=+2.33 win=1.00 p=2.0e-13 holm=6.4e-12 *
+  SpeedOutage              imp=  -1.74%  dz=-1.21 win=0.10 p=2.8e-07 holm=3.4e-06 *
+  SpeedDegrad              imp=  -2.62%  dz=-1.48 win=0.07 p=6.2e-09 holm=1.1e-07 *
+  NoSpeed                  imp=  -0.27%  dz=-0.13 win=0.47 p=4.9e-01 holm=7.1e-01  
+  GainMismatch             imp=  -2.51%  dz=-1.76 win=0.07 p=1.5e-10 holm=3.2e-09 *
+  NoSpeed-Glitch           imp= +21.01%  dz=+4.45 win=1.00 p=7.3e-21 holm=3.0e-19 *
+  RoughPos-Glitch          imp= +20.44%  dz=+4.68 win=1.00 p=1.8e-21 holm=7.9e-20 *
+  VelDrop-Glitch           imp= +18.82%  dz=+4.86 win=1.00 p=6.3e-22 holm=2.8e-20 *
+  MeasOutage               imp= +15.02%  dz=+0.39 win=0.60 p=3.9e-02 holm=1.6e-01  
+  HighNoise-Glitch         imp= +21.32%  dz=+6.64 win=1.00 p=9.5e-26 holm=4.9e-24 *
+  GlitchBurst              imp= +22.29%  dz=+2.32 win=0.97 p=2.1e-13 holm=6.7e-12 *
+  Bias-Fault               imp=  -2.26%  dz=-1.46 win=0.07 p=7.9e-09 holm=1.3e-07 *
+  Bias-Fault-Glitch        imp= +20.51%  dz=+5.65 win=1.00 p=9.4e-24 holm=4.7e-22 *
+  Ramp-Drift               imp=  -2.53%  dz=-2.73 win=0.00 p=3.6e-15 holm=1.2e-13 *
+  NoSpeed-MS               imp=  +3.62%  dz=+0.82 win=0.87 p=1.1e-04 holm=5.3e-04 *
+  NoSpeed-Chirp            imp=  -2.88%  dz=-2.10 win=0.03 p=2.6e-12 holm=7.3e-11 *
+  NoSpeed-OU               imp=  +0.90%  dz=+0.19 win=0.50 p=3.2e-01 holm=7.1e-01  
+  NoSpeed-BiasFault        imp= +10.09%  dz=+4.57 win=1.00 p=3.6e-21 holm=1.5e-19 *
+  NoSpeed-RampDrift        imp= +10.29%  dz=+3.93 win=1.00 p=2.2e-19 holm=8.8e-18 *
+  RoughPos-Clean           imp=  +6.16%  dz=+1.07 win=0.93 p=2.2e-06 holm=2.2e-05 *
+  NoSpeed-Large            imp= +21.19%  dz=+3.88 win=1.00 p=3.1e-19 holm=1.2e-17 *
+  NoSpeed-Glitch1          imp= +14.03%  dz=+3.31 win=1.00 p=2.2e-17 holm=8.5e-16 *
+  NoSpeed-Glitch5          imp= +31.98%  dz=+9.47 win=1.00 p=3.8e-30 holm=2.0e-28 *
+  NoSpeed-Glitch10         imp= +37.97%  dz=+13.21 win=1.00 p=2.6e-34 holm=1.4e-32 *
+  NoSpeed-Bursts           imp= +17.43%  dz=+2.33 win=0.97 p=2.0e-13 holm=6.4e-12 *
+  NoSpeed-StudentT         imp= +13.62%  dz=+2.72 win=1.00 p=4.0e-15 holm=1.4e-13 *
+  WindGust-Glitch          imp= +18.88%  dz=+5.32 win=1.00 p=5.0e-23 holm=2.4e-21 *
+  GainDrift-NoSpeed        imp=  +4.95%  dz=+1.04 win=0.93 p=3.5e-06 holm=3.1e-05 *
+  Drag-NoSpeed             imp=  +0.95%  dz=+0.22 win=0.63 p=2.4e-01 holm=7.1e-01  
+  Mismatch-Combo           imp= +21.03%  dz=+5.31 win=1.00 p=5.4e-23 holm=2.6e-21 *
+  Sustained-NoOutage       imp= +21.35%  dz=+7.92 win=1.00 p=6.3e-28 holm=3.3e-26 *
+  Outage-L2                imp= +29.73%  dz=+4.08 win=1.00 p=4.1e-26 holm=2.1e-24 *
+  Outage-L4                imp= +29.44%  dz=+2.10 win=0.97 p=4.7e-16 holm=1.7e-14 *
+  Outage-L6                imp= +26.70%  dz=+1.69 win=1.00 p=4.0e-13 holm=1.2e-11 *
+  Outage-L8                imp= +24.04%  dz=+1.40 win=0.88 p=7.2e-11 holm=1.7e-09 *
+  Outage after input step  imp= +19.02%  dz=+1.13 win=0.83 p=1.0e-06 holm=1.1e-05 *
+  Drop20                   imp=  -2.60%  dz=-1.32 win=0.03 p=6.1e-08 holm=7.9e-07 *
+  Drop40                   imp=  -2.46%  dz=-1.83 win=0.07 p=6.2e-11 holm=1.5e-09 *
+  Drop60                   imp=  -2.07%  dz=-1.41 win=0.10 p=1.5e-08 holm=2.3e-07 *
+  Drop80                   imp=  -1.88%  dz=-1.43 win=0.10 p=1.2e-08 holm=1.8e-07 *
+  SpeedNoise-0.1           imp=  -2.19%  dz=-1.37 win=0.03 p=2.8e-08 holm=3.9e-07 *
+  SpeedNoise-1             imp=  +1.82%  dz=+0.89 win=0.83 p=3.5e-05 holm=2.4e-04 *
+  SpeedNoise-16            imp=  +7.07%  dz=+2.92 win=1.00 p=6.6e-16 holm=2.4e-14 *
+  MagGlitch-025            imp= +18.23%  dz=+4.98 win=1.00 p=3.2e-22 holm=1.5e-20 *
+  MagGlitch-05             imp= +19.69%  dz=+5.30 win=1.00 p=5.6e-23 holm=2.6e-21 *
+  MagGlitch-15             imp= +23.97%  dz=+4.46 win=1.00 p=7.0e-21 holm=2.9e-19 *
+  Combined-stress          imp= +20.37%  dz=+0.71 win=0.70 p=6.3e-05 holm=3.8e-04 *
+
+[pos_rmse] RJSI-EKF vs MCEKF: within-baseline Holm diagnostic 33/55 scenarios
+  Step                     imp= +32.59%  dz=+0.23 win=1.00 p=2.2e-01 holm=9.9e-01  
+  Sinusoid                 imp=  +9.22%  dz=+2.03 win=1.00 p=5.5e-12 holm=2.5e-10 *
+  Exp-Tanh                 imp=  +8.49%  dz=+3.35 win=1.00 p=1.7e-17 holm=9.0e-16 *
+  RandomWalk               imp= +10.39%  dz=+2.96 win=1.00 p=4.6e-16 holm=2.3e-14 *
+  Chirp                    imp= +12.13%  dz=+0.67 win=1.00 p=9.5e-04 holm=2.4e-02 *
+  Multi-Step               imp= +11.12%  dz=+1.38 win=1.00 p=2.6e-08 holm=1.0e-06 *
+  Abrupt                   imp= +14.44%  dz=+0.54 win=1.00 p=5.8e-03 holm=1.2e-01  
+  PulseTrain               imp= +10.31%  dz=+2.76 win=1.00 p=2.8e-15 holm=1.3e-13 *
+  HighNoiseSpeed           imp= +82.17%  dz=+0.92 win=1.00 p=2.3e-05 holm=7.7e-04 *
+  SpeedOutage              imp= +19.89%  dz=+0.88 win=1.00 p=4.0e-05 holm=1.3e-03 *
+  SpeedDegrad              imp= +19.31%  dz=+0.57 win=1.00 p=4.2e-03 holm=9.2e-02  
+  NoSpeed                  imp= +66.47%  dz=+0.21 win=1.00 p=2.6e-01 holm=9.9e-01  
+  GainMismatch             imp=  +9.39%  dz=+3.37 win=1.00 p=1.4e-17 holm=7.6e-16 *
+  NoSpeed-Glitch           imp= +75.58%  dz=+0.42 win=1.00 p=3.0e-02 holm=4.5e-01  
+  RoughPos-Glitch          imp= +91.75%  dz=+1.84 win=1.00 p=5.5e-11 holm=2.4e-09 *
+  VelDrop-Glitch           imp=  +6.41%  dz=+1.37 win=0.97 p=2.8e-08 holm=1.1e-06 *
+  MeasOutage               imp= +74.69%  dz=+1.19 win=0.90 p=3.8e-07 holm=1.4e-05 *
+  HighNoise-Glitch         imp= +73.15%  dz=+0.46 win=1.00 p=1.8e-02 holm=3.0e-01  
+  GlitchBurst              imp= -19.01%  dz=-0.68 win=0.13 p=8.1e-04 holm=2.1e-02 *
+  Bias-Fault               imp= +13.82%  dz=+0.63 win=1.00 p=1.8e-03 holm=4.1e-02 *
+  Bias-Fault-Glitch        imp= +55.26%  dz=+0.27 win=1.00 p=1.6e-01 holm=9.9e-01  
+  Ramp-Drift               imp= +30.91%  dz=+0.26 win=1.00 p=1.7e-01 holm=9.9e-01  
+  NoSpeed-MS               imp= +71.74%  dz=+0.38 win=1.00 p=4.7e-02 holm=5.8e-01  
+  NoSpeed-Chirp            imp= +10.68%  dz=+3.00 win=1.00 p=3.2e-16 holm=1.6e-14 *
+  NoSpeed-OU               imp= +47.28%  dz=+0.40 win=1.00 p=3.9e-02 holm=5.4e-01  
+  NoSpeed-BiasFault        imp= +83.29%  dz=+0.64 win=1.00 p=1.5e-03 holm=3.5e-02 *
+  NoSpeed-RampDrift        imp= +75.26%  dz=+1.00 win=1.00 p=7.1e-06 holm=2.5e-04 *
+  RoughPos-Clean           imp= +92.31%  dz=+1.78 win=1.00 p=1.2e-10 holm=5.3e-09 *
+  NoSpeed-Large            imp= +97.81%  dz=+2.66 win=1.00 p=6.8e-15 holm=3.1e-13 *
+  NoSpeed-Glitch1          imp= +54.99%  dz=+0.34 win=1.00 p=7.1e-02 holm=6.7e-01  
+  NoSpeed-Glitch5          imp= +71.40%  dz=+0.35 win=1.00 p=6.7e-02 holm=6.7e-01  
+  NoSpeed-Glitch10         imp= +45.07%  dz=+0.38 win=0.80 p=4.4e-02 holm=5.8e-01  
+  NoSpeed-Bursts           imp= +71.24%  dz=+0.51 win=0.73 p=8.9e-03 holm=1.7e-01  
+  NoSpeed-StudentT         imp= +77.42%  dz=+0.48 win=1.00 p=1.4e-02 holm=2.5e-01  
+  WindGust-Glitch          imp= +37.93%  dz=+0.54 win=1.00 p=6.1e-03 holm=1.2e-01  
+  GainDrift-NoSpeed        imp= +85.27%  dz=+0.44 win=1.00 p=2.2e-02 holm=3.5e-01  
+  Drag-NoSpeed             imp= +24.88%  dz=+0.85 win=1.00 p=6.3e-05 holm=1.9e-03 *
+  Mismatch-Combo           imp= +43.24%  dz=+0.37 win=1.00 p=5.0e-02 holm=5.8e-01  
+  Sustained-NoOutage       imp= +96.22%  dz=+1.43 win=1.00 p=1.2e-08 holm=4.8e-07 *
+  Outage-L2                imp= +95.33%  dz=+2.08 win=1.00 p=6.3e-16 holm=3.1e-14 *
+  Outage-L4                imp= +88.89%  dz=+2.22 win=1.00 p=8.2e-17 holm=4.4e-15 *
+  Outage-L6                imp= +82.37%  dz=+1.98 win=1.00 p=3.0e-15 holm=1.4e-13 *
+  Outage-L8                imp= +76.29%  dz=+2.20 win=1.00 p=9.8e-17 holm=5.1e-15 *
+  Outage after input step  imp= +80.81%  dz=+0.78 win=1.00 p=2.0e-04 holm=6.1e-03 *
+  Drop20                   imp= +10.65%  dz=+1.10 win=1.00 p=1.4e-06 holm=5.2e-05 *
+  Drop40                   imp= +33.04%  dz=+0.23 win=1.00 p=2.1e-01 holm=9.9e-01  
+  Drop60                   imp= +23.44%  dz=+0.28 win=1.00 p=1.4e-01 holm=9.9e-01  
+  Drop80                   imp= +56.85%  dz=+0.20 win=1.00 p=2.8e-01 holm=9.9e-01  
+  SpeedNoise-0.1           imp= +26.15%  dz=+0.34 win=1.00 p=7.2e-02 holm=6.7e-01  
+  SpeedNoise-1             imp= +51.60%  dz=+0.69 win=1.00 p=7.0e-04 holm=1.9e-02 *
+  SpeedNoise-16            imp= +79.46%  dz=+0.71 win=1.00 p=5.5e-04 holm=1.6e-02 *
+  MagGlitch-025            imp=  +2.77%  dz=+0.70 win=0.77 p=6.4e-04 holm=1.8e-02 *
+  MagGlitch-05             imp=  +6.28%  dz=+1.05 win=0.83 p=3.2e-06 holm=1.1e-04 *
+  MagGlitch-15             imp= +93.69%  dz=+0.99 win=1.00 p=7.8e-06 holm=2.7e-04 *
+  Combined-stress          imp= +84.29%  dz=+1.32 win=1.00 p=3.4e-10 holm=1.4e-08 *
+
+[pos_rmse] RJSI-EKF vs AEKF-AUG: within-baseline Holm diagnostic 47/55 scenarios
+  Step                     imp=  -2.08%  dz=-1.01 win=0.00 p=5.5e-06 holm=9.4e-05 *
+  Sinusoid                 imp=  -1.71%  dz=-1.59 win=0.07 p=1.3e-09 holm=3.5e-08 *
+  Exp-Tanh                 imp=  -1.77%  dz=-1.89 win=0.03 p=3.1e-11 holm=1.0e-09 *
+  RandomWalk               imp=  -1.86%  dz=-1.71 win=0.03 p=2.7e-10 holm=8.2e-09 *
+  Chirp                    imp=  -1.77%  dz=-2.03 win=0.00 p=5.7e-12 holm=2.1e-10 *
+  Multi-Step               imp=  -1.77%  dz=-1.80 win=0.00 p=9.1e-11 holm=2.8e-09 *
+  Abrupt                   imp=  -1.44%  dz=-1.36 win=0.10 p=3.3e-08 holm=6.9e-07 *
+  PulseTrain               imp=  -2.11%  dz=-1.90 win=0.00 p=2.6e-11 holm=8.9e-10 *
+  HighNoiseSpeed           imp=  +2.11%  dz=+0.13 win=0.23 p=4.8e-01 holm=1.0e+00  
+  SpeedOutage              imp=  -1.93%  dz=-1.59 win=0.03 p=1.3e-09 holm=3.5e-08 *
+  SpeedDegrad              imp=  -1.86%  dz=-1.65 win=0.03 p=5.9e-10 holm=1.7e-08 *
+  NoSpeed                  imp=  -0.99%  dz=-1.40 win=0.10 p=1.9e-08 holm=4.2e-07 *
+  GainMismatch             imp=  -2.04%  dz=-1.88 win=0.00 p=3.4e-11 holm=1.1e-09 *
+  NoSpeed-Glitch           imp= +21.94%  dz=+5.47 win=1.00 p=2.3e-23 holm=1.1e-21 *
+  RoughPos-Glitch          imp= +22.06%  dz=+6.01 win=1.00 p=1.6e-24 holm=8.1e-23 *
+  VelDrop-Glitch           imp= +19.33%  dz=+5.11 win=1.00 p=1.5e-22 holm=6.7e-21 *
+  MeasOutage               imp=  +1.19%  dz=+0.18 win=0.50 p=3.5e-01 holm=1.0e+00  
+  HighNoise-Glitch         imp= +21.60%  dz=+7.86 win=1.00 p=7.9e-28 holm=4.2e-26 *
+  GlitchBurst              imp= +22.97%  dz=+2.47 win=0.97 p=4.6e-14 holm=1.8e-12 *
+  Bias-Fault               imp=  -1.55%  dz=-1.43 win=0.03 p=1.3e-08 holm=3.0e-07 *
+  Bias-Fault-Glitch        imp= +21.18%  dz=+5.80 win=1.00 p=4.4e-24 holm=2.1e-22 *
+  Ramp-Drift               imp=  -2.06%  dz=-2.52 win=0.00 p=2.8e-14 holm=1.1e-12 *
+  NoSpeed-MS               imp=  -1.35%  dz=-1.09 win=0.10 p=1.7e-06 holm=3.1e-05 *
+  NoSpeed-Chirp            imp=  -0.23%  dz=-0.26 win=0.40 p=1.6e-01 holm=8.0e-01  
+  NoSpeed-OU               imp=  -0.62%  dz=-0.28 win=0.40 p=1.3e-01 holm=8.0e-01  
+  NoSpeed-BiasFault        imp=  -0.73%  dz=-0.77 win=0.23 p=2.2e-04 holm=3.4e-03 *
+  NoSpeed-RampDrift        imp=  -0.63%  dz=-0.57 win=0.27 p=4.2e-03 holm=4.2e-02 *
+  RoughPos-Clean           imp=  -1.81%  dz=-0.65 win=0.17 p=1.2e-03 holm=1.6e-02 *
+  NoSpeed-Large            imp=  -5.91%  dz=-3.93 win=0.00 p=2.3e-19 holm=9.8e-18 *
+  NoSpeed-Glitch1          imp= +13.13%  dz=+3.50 win=1.00 p=5.0e-18 holm=2.1e-16 *
+  NoSpeed-Glitch5          imp= +34.02%  dz=+10.96 win=1.00 p=5.7e-32 holm=3.1e-30 *
+  NoSpeed-Glitch10         imp= +41.05%  dz=+15.31 win=1.00 p=3.7e-36 holm=2.0e-34 *
+  NoSpeed-Bursts           imp= +18.90%  dz=+2.70 win=0.97 p=4.7e-15 holm=1.9e-13 *
+  NoSpeed-StudentT         imp=  +9.02%  dz=+2.44 win=1.00 p=6.1e-14 holm=2.3e-12 *
+  WindGust-Glitch          imp= +20.89%  dz=+5.95 win=1.00 p=2.1e-24 holm=1.0e-22 *
+  GainDrift-NoSpeed        imp=  -1.88%  dz=-0.89 win=0.17 p=3.7e-05 holm=5.9e-04 *
+  Drag-NoSpeed             imp=  -0.77%  dz=-0.39 win=0.33 p=4.3e-02 holm=3.5e-01  
+  Mismatch-Combo           imp= +22.71%  dz=+6.13 win=1.00 p=9.3e-25 holm=4.8e-23 *
+  Sustained-NoOutage       imp=  -1.16%  dz=-1.25 win=0.17 p=1.6e-07 holm=3.1e-06 *
+  Outage-L2                imp=  +0.69%  dz=+0.28 win=0.62 p=8.6e-02 holm=6.1e-01  
+  Outage-L4                imp=  +1.55%  dz=+0.47 win=0.60 p=5.2e-03 holm=4.7e-02 *
+  Outage-L6                imp=  +1.94%  dz=+0.55 win=0.72 p=1.2e-03 holm=1.6e-02 *
+  Outage-L8                imp=  +1.82%  dz=+0.49 win=0.60 p=3.6e-03 holm=4.0e-02 *
+  Outage after input step  imp=  +0.22%  dz=+0.01 win=0.40 p=9.5e-01 holm=1.0e+00  
+  Drop20                   imp=  -1.96%  dz=-1.66 win=0.03 p=5.8e-10 holm=1.7e-08 *
+  Drop40                   imp=  -1.93%  dz=-2.02 win=0.00 p=6.2e-12 holm=2.2e-10 *
+  Drop60                   imp=  -1.59%  dz=-1.46 win=0.10 p=8.7e-09 holm=2.1e-07 *
+  Drop80                   imp=  -1.60%  dz=-1.57 win=0.00 p=1.9e-09 holm=4.7e-08 *
+  SpeedNoise-0.1           imp=  -2.06%  dz=-1.92 win=0.00 p=2.1e-11 holm=7.5e-10 *
+  SpeedNoise-1             imp=  -1.40%  dz=-1.27 win=0.10 p=1.1e-07 holm=2.2e-06 *
+  SpeedNoise-16            imp=  -0.28%  dz=-0.11 win=0.20 p=5.5e-01 holm=1.0e+00  
+  MagGlitch-025            imp= +22.53%  dz=+5.94 win=1.00 p=2.2e-24 holm=1.1e-22 *
+  MagGlitch-05             imp= +22.89%  dz=+7.31 win=1.00 p=6.2e-27 holm=3.2e-25 *
+  MagGlitch-15             imp= +19.93%  dz=+5.18 win=1.00 p=1.1e-22 holm=4.8e-21 *
+  Combined-stress          imp=  +8.48%  dz=+0.55 win=0.78 p=1.2e-03 holm=1.6e-02 *
+
+[pos_rmse] RJSI-EKF vs TS-UMV: within-baseline Holm diagnostic 55/55 scenarios
+  Step                     imp=  -2.10%  dz=-0.97 win=0.00 p=1.0e-05 holm=8.3e-05 *
+  Sinusoid                 imp=  -1.69%  dz=-1.56 win=0.07 p=2.0e-09 holm=3.2e-08 *
+  Exp-Tanh                 imp=  -1.74%  dz=-1.87 win=0.03 p=3.7e-11 holm=8.8e-10 *
+  RandomWalk               imp=  -1.84%  dz=-1.71 win=0.03 p=2.9e-10 holm=5.2e-09 *
+  Chirp                    imp=  -1.75%  dz=-2.00 win=0.00 p=7.8e-12 holm=2.2e-10 *
+  Multi-Step               imp=  -1.74%  dz=-1.76 win=0.00 p=1.5e-10 holm=2.8e-09 *
+  Abrupt                   imp=  -1.43%  dz=-1.35 win=0.10 p=3.7e-08 holm=4.1e-07 *
+  PulseTrain               imp=  -2.10%  dz=-1.89 win=0.00 p=2.9e-11 holm=7.1e-10 *
+  HighNoiseSpeed           imp=  +8.11%  dz=+3.78 win=1.00 p=6.3e-19 holm=2.5e-17 *
+  SpeedOutage              imp=  -1.12%  dz=-0.80 win=0.20 p=1.4e-04 holm=8.2e-04 *
+  SpeedDegrad              imp=  -1.64%  dz=-1.43 win=0.03 p=1.2e-08 holm=1.7e-07 *
+  NoSpeed                  imp=  +5.77%  dz=+3.50 win=1.00 p=5.2e-18 holm=2.0e-16 *
+  GainMismatch             imp=  -2.02%  dz=-1.86 win=0.00 p=4.4e-11 holm=9.6e-10 *
+  NoSpeed-Glitch           imp= +29.35%  dz=+6.46 win=1.00 p=2.1e-25 holm=9.6e-24 *
+  RoughPos-Glitch          imp= +30.92%  dz=+6.47 win=1.00 p=2.0e-25 holm=9.6e-24 *
+  VelDrop-Glitch           imp= +24.66%  dz=+4.23 win=1.00 p=2.9e-20 holm=1.2e-18 *
+  MeasOutage               imp= +43.25%  dz=+0.69 win=0.73 p=6.8e-04 holm=2.0e-03 *
+  HighNoise-Glitch         imp= +30.67%  dz=+8.75 win=1.00 p=3.6e-29 holm=1.9e-27 *
+  GlitchBurst              imp= +23.31%  dz=+2.20 win=0.97 p=8.4e-13 holm=2.5e-11 *
+  Bias-Fault               imp=  -1.54%  dz=-1.41 win=0.03 p=1.5e-08 holm=2.0e-07 *
+  Bias-Fault-Glitch        imp= +21.20%  dz=+5.80 win=1.00 p=4.4e-24 holm=1.9e-22 *
+  Ramp-Drift               imp=  -2.06%  dz=-2.55 win=0.00 p=2.2e-14 holm=6.9e-13 *
+  NoSpeed-MS               imp=  +4.44%  dz=+2.24 win=0.97 p=5.1e-13 holm=1.6e-11 *
+  NoSpeed-Chirp            imp=  +5.25%  dz=+3.23 win=1.00 p=4.5e-17 holm=1.6e-15 *
+  NoSpeed-OU               imp=  +4.37%  dz=+1.82 win=0.93 p=7.1e-11 holm=1.5e-09 *
+  NoSpeed-BiasFault        imp=  +5.18%  dz=+3.84 win=1.00 p=4.3e-19 holm=1.7e-17 *
+  NoSpeed-RampDrift        imp=  +5.28%  dz=+3.95 win=1.00 p=1.9e-19 holm=7.9e-18 *
+  RoughPos-Clean           imp=  +7.05%  dz=+2.17 win=0.93 p=1.2e-12 holm=3.4e-11 *
+  NoSpeed-Large            imp=  -1.62%  dz=-0.58 win=0.23 p=3.4e-03 holm=6.8e-03 *
+  NoSpeed-Glitch1          imp= +20.52%  dz=+4.55 win=1.00 p=3.9e-21 holm=1.7e-19 *
+  NoSpeed-Glitch5          imp= +41.34%  dz=+10.49 win=1.00 p=2.0e-31 holm=1.1e-29 *
+  NoSpeed-Glitch10         imp= +47.85%  dz=+16.02 win=1.00 p=9.9e-37 holm=5.4e-35 *
+  NoSpeed-Bursts           imp= +29.44%  dz=+3.15 win=1.00 p=8.5e-17 holm=2.9e-15 *
+  NoSpeed-StudentT         imp= +14.50%  dz=+3.49 win=1.00 p=5.6e-18 holm=2.1e-16 *
+  WindGust-Glitch          imp= +28.47%  dz=+7.86 win=1.00 p=7.8e-28 holm=4.0e-26 *
+  GainDrift-NoSpeed        imp=  +4.94%  dz=+1.92 win=0.97 p=2.2e-11 holm=5.7e-10 *
+  Drag-NoSpeed             imp=  +5.42%  dz=+1.94 win=0.97 p=1.6e-11 holm=4.3e-10 *
+  Mismatch-Combo           imp= +30.05%  dz=+6.34 win=1.00 p=3.6e-25 holm=1.6e-23 *
+  Sustained-NoOutage       imp=  +5.22%  dz=+3.32 win=1.00 p=2.1e-17 holm=7.4e-16 *
+  Outage-L2                imp= +10.29%  dz=+1.16 win=0.85 p=6.8e-09 holm=1.0e-07 *
+  Outage-L4                imp= +14.47%  dz=+1.08 win=0.85 p=3.3e-08 holm=4.0e-07 *
+  Outage-L6                imp= +13.62%  dz=+0.85 win=0.80 p=4.1e-06 holm=4.1e-05 *
+  Outage-L8                imp= +12.85%  dz=+0.76 win=0.75 p=2.4e-05 holm=1.7e-04 *
+  Outage after input step  imp=  +6.46%  dz=+0.38 win=0.63 p=4.5e-02 holm=4.5e-02 *
+  Drop20                   imp=  -1.81%  dz=-1.79 win=0.03 p=9.8e-11 holm=2.0e-09 *
+  Drop40                   imp=  -1.11%  dz=-1.00 win=0.10 p=6.8e-06 holm=6.1e-05 *
+  Drop60                   imp=  +5.28%  dz=+1.87 win=0.97 p=3.8e-11 holm=8.8e-10 *
+  Drop80                   imp= +22.59%  dz=+3.04 win=1.00 p=2.1e-16 holm=7.0e-15 *
+  SpeedNoise-0.1           imp=  -1.91%  dz=-1.70 win=0.00 p=3.1e-10 holm=5.2e-09 *
+  SpeedNoise-1             imp=  +1.08%  dz=+0.73 win=0.73 p=4.2e-04 holm=1.7e-03 *
+  SpeedNoise-16            imp= +18.49%  dz=+6.87 win=1.00 p=3.6e-26 holm=1.8e-24 *
+  MagGlitch-025            imp= +30.30%  dz=+6.90 win=1.00 p=3.2e-26 holm=1.6e-24 *
+  MagGlitch-05             imp= +30.24%  dz=+9.31 win=1.00 p=6.0e-30 holm=3.2e-28 *
+  MagGlitch-15             imp= +26.86%  dz=+6.26 win=1.00 p=5.0e-25 holm=2.3e-23 *
+  Combined-stress          imp= +13.37%  dz=+0.64 win=0.70 p=2.5e-04 holm=1.2e-03 *
+
+[pos_rmse] RJSI-EKF vs M-UIEKF: within-baseline Holm diagnostic 52/55 scenarios
+  Step                     imp=  -2.09%  dz=-1.00 win=0.00 p=6.3e-06 holm=4.4e-05 *
+  Sinusoid                 imp=  -1.72%  dz=-1.59 win=0.07 p=1.3e-09 holm=2.2e-08 *
+  Exp-Tanh                 imp=  -1.77%  dz=-1.89 win=0.03 p=3.0e-11 holm=7.4e-10 *
+  RandomWalk               imp=  -1.86%  dz=-1.71 win=0.03 p=2.7e-10 holm=5.7e-09 *
+  Chirp                    imp=  -1.77%  dz=-2.02 win=0.00 p=6.0e-12 holm=1.9e-10 *
+  Multi-Step               imp=  -1.77%  dz=-1.80 win=0.00 p=8.9e-11 holm=2.0e-09 *
+  Abrupt                   imp=  -1.44%  dz=-1.36 win=0.10 p=3.2e-08 holm=3.9e-07 *
+  PulseTrain               imp=  -2.11%  dz=-1.90 win=0.00 p=2.6e-11 holm=6.8e-10 *
+  HighNoiseSpeed           imp=  -0.09%  dz=-0.07 win=0.47 p=7.0e-01 holm=7.0e-01  
+  SpeedOutage              imp=  -1.91%  dz=-1.49 win=0.03 p=5.4e-09 holm=8.6e-08 *
+  SpeedDegrad              imp=  -1.86%  dz=-1.65 win=0.03 p=6.0e-10 holm=1.1e-08 *
+  NoSpeed                  imp=  +5.77%  dz=+3.50 win=1.00 p=5.2e-18 holm=2.1e-16 *
+  GainMismatch             imp=  -2.04%  dz=-1.88 win=0.00 p=3.4e-11 holm=8.3e-10 *
+  NoSpeed-Glitch           imp= +29.35%  dz=+6.46 win=1.00 p=2.1e-25 holm=9.9e-24 *
+  RoughPos-Glitch          imp= +30.92%  dz=+6.47 win=1.00 p=2.0e-25 holm=9.8e-24 *
+  VelDrop-Glitch           imp= +19.31%  dz=+5.09 win=1.00 p=1.8e-22 holm=7.7e-21 *
+  MeasOutage               imp=  +1.26%  dz=+0.25 win=0.53 p=1.7e-01 holm=3.5e-01  
+  HighNoise-Glitch         imp= +22.75%  dz=+7.75 win=1.00 p=1.2e-27 holm=6.0e-26 *
+  GlitchBurst              imp= +22.93%  dz=+2.45 win=0.97 p=5.6e-14 holm=1.9e-12 *
+  Bias-Fault               imp=  -1.55%  dz=-1.43 win=0.03 p=1.3e-08 holm=1.7e-07 *
+  Bias-Fault-Glitch        imp= +21.18%  dz=+5.80 win=1.00 p=4.4e-24 holm=2.0e-22 *
+  Ramp-Drift               imp=  -2.06%  dz=-2.52 win=0.00 p=2.7e-14 holm=9.5e-13 *
+  NoSpeed-MS               imp=  +4.44%  dz=+2.24 win=0.97 p=5.1e-13 holm=1.7e-11 *
+  NoSpeed-Chirp            imp=  +5.25%  dz=+3.23 win=1.00 p=4.5e-17 holm=1.7e-15 *
+  NoSpeed-OU               imp=  +4.37%  dz=+1.82 win=0.93 p=7.1e-11 holm=1.6e-09 *
+  NoSpeed-BiasFault        imp=  +5.18%  dz=+3.84 win=1.00 p=4.3e-19 holm=1.8e-17 *
+  NoSpeed-RampDrift        imp=  +5.28%  dz=+3.95 win=1.00 p=1.9e-19 holm=8.1e-18 *
+  RoughPos-Clean           imp=  +7.05%  dz=+2.17 win=0.93 p=1.2e-12 holm=3.7e-11 *
+  NoSpeed-Large            imp=  -1.62%  dz=-0.58 win=0.23 p=3.4e-03 holm=1.4e-02 *
+  NoSpeed-Glitch1          imp= +20.52%  dz=+4.55 win=1.00 p=3.9e-21 holm=1.7e-19 *
+  NoSpeed-Glitch5          imp= +41.34%  dz=+10.49 win=1.00 p=2.0e-31 holm=1.1e-29 *
+  NoSpeed-Glitch10         imp= +47.85%  dz=+16.02 win=1.00 p=9.9e-37 holm=5.4e-35 *
+  NoSpeed-Bursts           imp= +29.44%  dz=+3.15 win=1.00 p=8.5e-17 holm=3.1e-15 *
+  NoSpeed-StudentT         imp= +14.50%  dz=+3.49 win=1.00 p=5.6e-18 holm=2.2e-16 *
+  WindGust-Glitch          imp= +28.47%  dz=+7.86 win=1.00 p=7.8e-28 holm=4.1e-26 *
+  GainDrift-NoSpeed        imp=  +4.94%  dz=+1.92 win=0.97 p=2.2e-11 holm=5.9e-10 *
+  Drag-NoSpeed             imp=  +5.42%  dz=+1.94 win=0.97 p=1.6e-11 holm=4.7e-10 *
+  Mismatch-Combo           imp= +30.05%  dz=+6.34 win=1.00 p=3.6e-25 holm=1.7e-23 *
+  Sustained-NoOutage       imp=  +5.22%  dz=+3.32 win=1.00 p=2.1e-17 holm=7.9e-16 *
+  Outage-L2                imp= +10.29%  dz=+1.16 win=0.85 p=6.8e-09 holm=1.0e-07 *
+  Outage-L4                imp= +14.47%  dz=+1.08 win=0.85 p=3.3e-08 holm=3.9e-07 *
+  Outage-L6                imp= +13.62%  dz=+0.85 win=0.80 p=4.1e-06 holm=3.3e-05 *
+  Outage-L8                imp= +12.85%  dz=+0.76 win=0.75 p=2.4e-05 holm=1.5e-04 *
+  Outage after input step  imp=  +6.46%  dz=+0.38 win=0.63 p=4.5e-02 holm=1.4e-01  
+  Drop20                   imp=  -1.96%  dz=-1.67 win=0.03 p=4.9e-10 holm=9.7e-09 *
+  Drop40                   imp=  -1.94%  dz=-2.02 win=0.00 p=6.1e-12 holm=1.9e-10 *
+  Drop60                   imp=  -1.66%  dz=-1.47 win=0.10 p=6.8e-09 holm=1.0e-07 *
+  Drop80                   imp=  -1.65%  dz=-1.60 win=0.03 p=1.2e-09 holm=2.2e-08 *
+  SpeedNoise-0.1           imp=  -2.08%  dz=-1.93 win=0.00 p=1.8e-11 holm=5.1e-10 *
+  SpeedNoise-1             imp=  -1.37%  dz=-1.18 win=0.07 p=4.3e-07 holm=3.9e-06 *
+  SpeedNoise-16            imp=  +1.58%  dz=+1.22 win=0.90 p=2.4e-07 holm=2.4e-06 *
+  MagGlitch-025            imp= +30.30%  dz=+6.90 win=1.00 p=3.2e-26 holm=1.6e-24 *
+  MagGlitch-05             imp= +30.24%  dz=+9.31 win=1.00 p=6.0e-30 holm=3.2e-28 *
+  MagGlitch-15             imp= +26.86%  dz=+6.26 win=1.00 p=5.0e-25 holm=2.3e-23 *
+  Combined-stress          imp= +13.37%  dz=+0.64 win=0.70 p=2.5e-04 holm=1.2e-03 *
+
+Primary position family: Holm correction across all 440 scenario-by-baseline tests.
+  Huber-EKF: globally significant 36/55
+  EKF: globally significant 50/55
+  UKF: globally significant 51/55
+  SR-UKF: globally significant 51/55
+  MCEKF: globally significant 27/55
+  AEKF-AUG: globally significant 41/55
+  TS-UMV: globally significant 52/55
+  M-UIEKF: globally significant 51/55
+
+family A: input-channel absent, clean: 7 scenarios, wins vs Huber-EKF 6 (decisive 6), losses 0
+
+family B: absent + impulsive noise: 6 scenarios, wins vs Huber-EKF 5 (decisive 4), losses 0
+
+family C: absent + model mismatch: 3 scenarios, wins vs Huber-EKF 3 (decisive 3), losses 0
+
+family D: absent + outages: 6 scenarios, wins vs Huber-EKF 6 (decisive 6), losses 0
+
+family E: speed dropout sweep: 4 scenarios, wins vs Huber-EKF 1 (decisive 0), losses 0
+
+family F: speed noise sweep: 3 scenarios, wins vs Huber-EKF 2 (decisive 2), losses 0
+
+family G: input magnitude sweep: 3 scenarios, wins vs Huber-EKF 1 (decisive 1), losses 1
+
+family X: combined stress: 1 scenarios, wins vs Huber-EKF 0 (decisive 0), losses 0
+
+
+================ DOSE-RESPONSE (improvement of RJSI-EKF, pos RMSE) ============
+
+-- contamination (pos-only, multi-step) --
+  sev=0.0    NoSpeed-MS               vs Huber-EKF  imp=  +8.96% dz=+1.50 p=4.7e-09 win=1.00
+  sev=0.0    NoSpeed-MS               vs AEKF-AUG   imp=  -1.35% dz=-1.09 p=1.7e-06 win=0.10
+  sev=0.01   NoSpeed-Glitch1          vs Huber-EKF  imp=  +7.68% dz=+1.01 p=6.0e-06 win=0.97
+  sev=0.01   NoSpeed-Glitch1          vs AEKF-AUG   imp= +13.13% dz=+3.50 p=5.0e-18 win=1.00
+  sev=0.02   NoSpeed-Glitch           vs Huber-EKF  imp=  +6.91% dz=+1.15 p=6.8e-07 win=0.97
+  sev=0.02   NoSpeed-Glitch           vs AEKF-AUG   imp= +21.94% dz=+5.47 p=2.3e-23 win=1.00
+  sev=0.05   NoSpeed-Glitch5          vs Huber-EKF  imp=  +5.96% dz=+1.08 p=1.9e-06 win=1.00
+  sev=0.05   NoSpeed-Glitch5          vs AEKF-AUG   imp= +34.02% dz=+10.96 p=5.7e-32 win=1.00
+  sev=0.1    NoSpeed-Glitch10         vs Huber-EKF  imp=  +2.47% dz=+0.74 p=3.6e-04 win=0.90
+  sev=0.1    NoSpeed-Glitch10         vs AEKF-AUG   imp= +41.05% dz=+15.31 p=3.7e-36 win=1.00
+  --> Spearman trend vs severity: rho=-1.00, p=1.4e-24
+
+-- outage length (pos-only, sustained) --
+  sev=0      Sustained-NoOutage       vs Huber-EKF  imp= +30.12% dz=+10.37 p=2.8e-31 win=1.00
+  sev=0      Sustained-NoOutage       vs AEKF-AUG   imp=  -1.16% dz=-1.25 p=1.6e-07 win=0.17
+  sev=2      Outage-L2                vs Huber-EKF  imp= +32.86% dz=+4.68 p=2.4e-28 win=1.00
+  sev=2      Outage-L2                vs AEKF-AUG   imp=  +0.69% dz=+0.28 p=8.6e-02 win=0.62
+  sev=4      Outage-L4                vs Huber-EKF  imp= +27.22% dz=+1.95 p=4.9e-15 win=0.97
+  sev=4      Outage-L4                vs AEKF-AUG   imp=  +1.55% dz=+0.47 p=5.2e-03 win=0.60
+  sev=6      Outage-L6                vs Huber-EKF  imp= +22.53% dz=+1.49 p=1.5e-11 win=0.97
+  sev=6      Outage-L6                vs AEKF-AUG   imp=  +1.94% dz=+0.55 p=1.2e-03 win=0.72
+  sev=8      Outage-L8                vs Huber-EKF  imp= +18.96% dz=+1.15 p=9.6e-09 win=0.88
+  sev=8      Outage-L8                vs AEKF-AUG   imp=  +1.82% dz=+0.49 p=3.6e-03 win=0.60
+  --> Spearman trend vs severity: rho=-0.90, p=0.0374
+
+-- speed dropout rate (full sensing) --
+  sev=0.0    Multi-Step               vs Huber-EKF  imp=  -0.12% dz=-0.63 p=1.7e-03 win=0.13
+  sev=0.0    Multi-Step               vs AEKF-AUG   imp=  -1.77% dz=-1.80 p=9.1e-11 win=0.00
+  sev=0.2    Drop20                   vs Huber-EKF  imp=  -0.29% dz=-0.37 p=5.2e-02 win=0.20
+  sev=0.2    Drop20                   vs AEKF-AUG   imp=  -1.96% dz=-1.66 p=5.8e-10 win=0.03
+  sev=0.4    Drop40                   vs Huber-EKF  imp=  -0.08% dz=-0.23 p=2.2e-01 win=0.40
+  sev=0.4    Drop40                   vs AEKF-AUG   imp=  -1.93% dz=-2.02 p=6.2e-12 win=0.00
+  sev=0.6    Drop60                   vs Huber-EKF  imp=  +0.01% dz=+0.01 p=9.7e-01 win=0.47
+  sev=0.6    Drop60                   vs AEKF-AUG   imp=  -1.59% dz=-1.46 p=8.7e-09 win=0.10
+  sev=0.8    Drop80                   vs Huber-EKF  imp=  +1.02% dz=+0.84 p=8.0e-05 win=0.87
+  sev=0.8    Drop80                   vs AEKF-AUG   imp=  -1.60% dz=-1.57 p=1.9e-09 win=0.00
+  sev=1.0    NoSpeed-MS               vs Huber-EKF  imp=  +8.96% dz=+1.50 p=4.7e-09 win=1.00
+  sev=1.0    NoSpeed-MS               vs AEKF-AUG   imp=  -1.35% dz=-1.09 p=1.7e-06 win=0.10
+  --> Spearman trend vs severity: rho=+0.94, p=0.0048
+
+-- speed-noise variance (full sensing) --
+  sev=0.01   Abrupt                   vs Huber-EKF  imp=  -0.25% dz=-1.23 p=2.0e-07 win=0.10
+  sev=0.01   Abrupt                   vs AEKF-AUG   imp=  -1.44% dz=-1.36 p=3.3e-08 win=0.10
+  sev=0.1    SpeedNoise-0.1           vs Huber-EKF  imp=  -0.05% dz=-0.06 p=7.4e-01 win=0.50
+  sev=0.1    SpeedNoise-0.1           vs AEKF-AUG   imp=  -2.06% dz=-1.92 p=2.1e-11 win=0.00
+  sev=1.0    SpeedNoise-1             vs Huber-EKF  imp=  +5.34% dz=+2.29 p=3.2e-13 win=1.00
+  sev=1.0    SpeedNoise-1             vs AEKF-AUG   imp=  -1.40% dz=-1.27 p=1.1e-07 win=0.10
+  sev=4.0    HighNoiseSpeed           vs Huber-EKF  imp= +10.02% dz=+3.51 p=4.7e-18 win=1.00
+  sev=4.0    HighNoiseSpeed           vs AEKF-AUG   imp=  +2.11% dz=+0.13 p=4.8e-01 win=0.23
+  sev=16.0   SpeedNoise-16            vs Huber-EKF  imp= +12.77% dz=+4.08 p=7.9e-20 win=1.00
+  sev=16.0   SpeedNoise-16            vs AEKF-AUG   imp=  -0.28% dz=-0.11 p=5.5e-01 win=0.20
+  --> Spearman trend vs severity: rho=+1.00, p=1.4e-24
+
+-- input magnitude (pos-only, 2% glitch) --
+  sev=0.25   MagGlitch-025            vs Huber-EKF  imp=  -2.46% dz=-1.72 p=2.4e-10 win=0.07
+  sev=0.25   MagGlitch-025            vs AEKF-AUG   imp= +22.53% dz=+5.94 p=2.2e-24 win=1.00
+  sev=0.5    MagGlitch-05             vs Huber-EKF  imp=  -0.57% dz=-0.28 p=1.3e-01 win=0.40
+  sev=0.5    MagGlitch-05             vs AEKF-AUG   imp= +22.89% dz=+7.31 p=6.2e-27 win=1.00
+  sev=1.0    NoSpeed-Glitch           vs Huber-EKF  imp=  +6.91% dz=+1.15 p=6.8e-07 win=0.97
+  sev=1.0    NoSpeed-Glitch           vs AEKF-AUG   imp= +21.94% dz=+5.47 p=2.3e-23 win=1.00
+  sev=1.5    MagGlitch-15             vs Huber-EKF  imp= +17.81% dz=+2.24 p=5.3e-13 win=1.00
+  sev=1.5    MagGlitch-15             vs AEKF-AUG   imp= +19.93% dz=+5.18 p=1.1e-22 win=1.00
+  --> Spearman trend vs severity: rho=+1.00, p=0
+
+================ OUTAGE-WINDOW POSITION ERROR (families D, X) ===============
+  Outage-L2                vs Huber-EKF  RJSI=1.224 imp= +35.44% dz=+3.04 p=1.7e-21 win=1.00
+  Outage-L2                vs AEKF-AUG   RJSI=1.224 imp=  +2.09% dz=+0.48 p=4.2e-03 win=0.75
+  Outage-L2                vs EKF        RJSI=1.224 imp= +32.03% dz=+2.74 p=6.6e-20 win=0.97
+  Outage-L4                vs Huber-EKF  RJSI=2.868 imp= +27.05% dz=+1.80 p=5.7e-14 win=0.97
+  Outage-L4                vs AEKF-AUG   RJSI=2.868 imp=  +1.78% dz=+0.50 p=3.2e-03 win=0.62
+  Outage-L4                vs EKF        RJSI=2.868 imp= +25.70% dz=+1.76 p=1.1e-13 win=0.97
+  Outage-L6                vs Huber-EKF  RJSI=4.340 imp= +22.33% dz=+1.43 p=4.0e-11 win=0.97
+  Outage-L6                vs AEKF-AUG   RJSI=4.340 imp=  +2.02% dz=+0.57 p=9.5e-04 win=0.72
+  Outage-L6                vs EKF        RJSI=4.340 imp= +21.58% dz=+1.35 p=1.9e-10 win=0.97
+  Outage-L8                vs Huber-EKF  RJSI=5.465 imp= +18.80% dz=+1.12 p=1.6e-08 win=0.88
+  Outage-L8                vs AEKF-AUG   RJSI=5.465 imp=  +1.86% dz=+0.49 p=3.4e-03 win=0.62
+  Outage-L8                vs EKF        RJSI=5.465 imp= +18.44% dz=+1.10 p=2.6e-08 win=0.88
+  Outage after input step  vs Huber-EKF  RJSI=2.936 imp= +16.53% dz=+0.99 p=7.7e-06 win=0.87
+  Outage after input step  vs AEKF-AUG   RJSI=2.936 imp=  -0.30% dz=-0.01 p=9.5e-01 win=0.40
+  Outage after input step  vs EKF        RJSI=2.936 imp= +15.57% dz=+0.88 p=4.0e-05 win=0.80
+  Combined-stress          vs Huber-EKF  RJSI=4.082 imp= +14.41% dz=+0.43 p=9.2e-03 win=0.62
+  Combined-stress          vs AEKF-AUG   RJSI=4.082 imp=  +5.27% dz=+0.28 p=8.3e-02 win=0.55
+  Combined-stress          vs EKF        RJSI=4.082 imp= +15.84% dz=+0.48 p=3.9e-03 win=0.68
+
+================ INPUT-ESTIMATION MAP (in_rmse, RJSI-EKF vs input estimators) ====
+[in_rmse] vs AEKF-AUG: global-Holm significant 19/33 scenario-set-3 scenarios
+  NoSpeed-MS               imp=  +12.89% dz=+0.44 win=0.63 Holm=9.1e-01  
+  NoSpeed-Chirp            imp=  +22.02% dz=+1.32 win=1.00 Holm=4.0e-06 *
+  NoSpeed-OU               imp=  +13.62% dz=+0.85 win=0.97 Holm=3.5e-03 *
+  NoSpeed-BiasFault        imp=  +45.22% dz=+0.47 win=1.00 Holm=5.9e-01  
+  NoSpeed-RampDrift        imp=  +32.50% dz=+0.28 win=0.97 Holm=1.0e+00  
+  RoughPos-Clean           imp=  +14.77% dz=+0.50 win=0.60 Holm=4.0e-01  
+  NoSpeed-Large            imp=  -38.75% dz=-1.61 win=0.00 Holm=7.9e-08 *
+  NoSpeed-Glitch1          imp=   +4.60% dz=+0.14 win=0.80 Holm=1.0e+00  
+  NoSpeed-Glitch5          imp=  +39.86% dz=+1.05 win=0.93 Holm=1.9e-04 *
+  NoSpeed-Glitch10         imp=  +43.71% dz=+1.11 win=0.90 Holm=7.5e-05 *
+  NoSpeed-Bursts           imp=  +38.07% dz=+1.03 win=0.90 Holm=2.5e-04 *
+  NoSpeed-StudentT         imp=   +6.43% dz=+0.77 win=0.63 Holm=1.1e-02 *
+  WindGust-Glitch          imp=  +17.78% dz=+0.93 win=0.90 Holm=1.0e-03 *
+  GainDrift-NoSpeed        imp=  +18.66% dz=+0.43 win=0.57 Holm=9.2e-01  
+  Drag-NoSpeed             imp=   +7.03% dz=+0.22 win=0.83 Holm=1.0e+00  
+  Mismatch-Combo           imp=  +31.06% dz=+0.82 win=0.93 Holm=5.1e-03 *
+  Sustained-NoOutage       imp=  +19.19% dz=+3.08 win=1.00 Holm=1.2e-14 *
+  Outage-L2                imp=  +19.31% dz=+3.07 win=1.00 Holm=1.0e-19 *
+  Outage-L4                imp=  +18.55% dz=+2.37 win=1.00 Holm=6.5e-16 *
+  Outage-L6                imp=  +16.82% dz=+1.02 win=0.97 Holm=7.2e-06 *
+  Outage-L8                imp=  +18.34% dz=+1.65 win=1.00 Holm=5.8e-11 *
+  Outage after input step  imp=   +5.78% dz=+0.16 win=0.60 Holm=1.0e+00  
+  Drop20                   imp=   +1.36% dz=+0.26 win=0.57 Holm=1.0e+00  
+  Drop40                   imp=   +0.99% dz=+0.23 win=0.60 Holm=1.0e+00  
+  Drop60                   imp=   +1.44% dz=+0.31 win=0.60 Holm=1.0e+00  
+  Drop80                   imp=   -1.78% dz=-0.33 win=0.40 Holm=1.0e+00  
+  SpeedNoise-0.1           imp=  +27.44% dz=+4.31 win=1.00 Holm=1.4e-18 *
+  SpeedNoise-1             imp=  +28.20% dz=+4.80 win=1.00 Holm=7.3e-20 *
+  SpeedNoise-16            imp=  +36.68% dz=+0.59 win=1.00 Holm=1.5e-01  
+  MagGlitch-025            imp=  +58.04% dz=+1.51 win=1.00 Holm=2.8e-07 *
+  MagGlitch-05             imp=  +48.54% dz=+1.07 win=1.00 Holm=1.3e-04 *
+  MagGlitch-15             imp=   +0.48% dz=+0.02 win=0.33 Holm=1.0e+00  
+  Combined-stress          imp=  +25.64% dz=+4.72 win=1.00 Holm=1.6e-26 *
+[in_rmse] vs TS-UMV: global-Holm significant 19/33 scenario-set-3 scenarios
+  NoSpeed-MS               imp=  -14.13% dz=-0.30 win=0.73 Holm=1.0e+00  
+  NoSpeed-Chirp            imp=  -12.12% dz=-1.30 win=0.00 Holm=4.8e-06 *
+  NoSpeed-OU               imp=  -10.29% dz=-0.59 win=0.20 Holm=1.5e-01  
+  NoSpeed-BiasFault        imp=  +60.90% dz=+1.17 win=0.97 Holm=3.2e-05 *
+  NoSpeed-RampDrift        imp=  +63.70% dz=+1.32 win=0.97 Holm=4.0e-06 *
+  RoughPos-Clean           imp=   -9.62% dz=-0.23 win=0.73 Holm=1.0e+00  
+  NoSpeed-Large            imp=  +14.50% dz=+0.94 win=0.90 Holm=9.7e-04 *
+  NoSpeed-Glitch1          imp=  -14.17% dz=-0.28 win=0.70 Holm=1.0e+00  
+  NoSpeed-Glitch5          imp=   -2.13% dz=-0.05 win=0.87 Holm=1.0e+00  
+  NoSpeed-Glitch10         imp=   -9.95% dz=-0.23 win=0.77 Holm=1.0e+00  
+  NoSpeed-Bursts           imp=  -14.88% dz=-0.31 win=0.70 Holm=1.0e+00  
+  NoSpeed-StudentT         imp=  -22.16% dz=-0.41 win=0.67 Holm=1.0e+00  
+  WindGust-Glitch          imp=  -16.95% dz=-0.80 win=0.13 Holm=6.7e-03 *
+  GainDrift-NoSpeed        imp=   +4.27% dz=+0.14 win=0.87 Holm=1.0e+00  
+  Drag-NoSpeed             imp=  -14.05% dz=-0.34 win=0.63 Holm=1.0e+00  
+  Mismatch-Combo           imp=   -1.68% dz=-0.05 win=0.77 Holm=1.0e+00  
+  Sustained-NoOutage       imp=  +75.11% dz=+30.47 win=1.00 Holm=7.6e-43 *
+  Outage-L2                imp=  +75.23% dz=+27.49 win=1.00 Holm=5.6e-56 *
+  Outage-L4                imp=  +74.70% dz=+27.46 win=1.00 Holm=5.7e-56 *
+  Outage-L6                imp=  +74.05% dz=+11.75 win=1.00 Holm=1.1e-41 *
+  Outage-L8                imp=  +71.29% dz=+4.62 win=0.97 Holm=3.4e-26 *
+  Outage after input step  imp=  -10.66% dz=-0.24 win=0.77 Holm=1.0e+00  
+  Drop20                   imp=  +89.76% dz=+9.14 win=1.00 Holm=9.2e-28 *
+  Drop40                   imp=  +94.76% dz=+4.63 win=1.00 Holm=1.9e-19 *
+  Drop60                   imp=  +98.03% dz=+5.85 win=1.00 Holm=2.8e-22 *
+  Drop80                   imp=  +98.99% dz=+7.16 win=1.00 Holm=9.3e-25 *
+  SpeedNoise-0.1           imp=  +96.50% dz=+36.16 win=1.00 Holm=5.5e-45 *
+  SpeedNoise-1             imp=  +98.84% dz=+32.51 win=1.00 Holm=1.2e-43 *
+  SpeedNoise-16            imp=  +99.67% dz=+31.94 win=1.00 Holm=2.0e-43 *
+  MagGlitch-025            imp=  -73.61% dz=-0.94 win=0.00 Holm=9.7e-04 *
+  MagGlitch-05             imp=   -8.13% dz=-0.20 win=0.53 Holm=1.0e+00  
+  MagGlitch-15             imp=   -4.01% dz=-0.12 win=0.70 Holm=1.0e+00  
+  Combined-stress          imp=  +57.22% dz=+1.15 win=0.95 Holm=7.1e-07 *
+[in_rmse] vs M-UIEKF: global-Holm significant 16/33 scenario-set-3 scenarios
+  NoSpeed-MS               imp=  -14.13% dz=-0.30 win=0.73 Holm=1.0e+00  
+  NoSpeed-Chirp            imp=  -12.12% dz=-1.30 win=0.00 Holm=4.8e-06 *
+  NoSpeed-OU               imp=  -10.29% dz=-0.59 win=0.20 Holm=1.5e-01  
+  NoSpeed-BiasFault        imp=  +60.90% dz=+1.17 win=0.97 Holm=3.2e-05 *
+  NoSpeed-RampDrift        imp=  +63.70% dz=+1.32 win=0.97 Holm=4.0e-06 *
+  RoughPos-Clean           imp=   -9.62% dz=-0.23 win=0.73 Holm=1.0e+00  
+  NoSpeed-Large            imp=  +14.50% dz=+0.94 win=0.90 Holm=9.7e-04 *
+  NoSpeed-Glitch1          imp=  -14.17% dz=-0.28 win=0.70 Holm=1.0e+00  
+  NoSpeed-Glitch5          imp=   -2.13% dz=-0.05 win=0.87 Holm=1.0e+00  
+  NoSpeed-Glitch10         imp=   -9.95% dz=-0.23 win=0.77 Holm=1.0e+00  
+  NoSpeed-Bursts           imp=  -14.88% dz=-0.31 win=0.70 Holm=1.0e+00  
+  NoSpeed-StudentT         imp=  -22.16% dz=-0.41 win=0.67 Holm=1.0e+00  
+  WindGust-Glitch          imp=  -16.95% dz=-0.80 win=0.13 Holm=6.7e-03 *
+  GainDrift-NoSpeed        imp=   +4.27% dz=+0.14 win=0.87 Holm=1.0e+00  
+  Drag-NoSpeed             imp=  -14.05% dz=-0.34 win=0.63 Holm=1.0e+00  
+  Mismatch-Combo           imp=   -1.68% dz=-0.05 win=0.77 Holm=1.0e+00  
+  Sustained-NoOutage       imp=  +75.11% dz=+30.47 win=1.00 Holm=7.6e-43 *
+  Outage-L2                imp=  +75.23% dz=+27.49 win=1.00 Holm=5.6e-56 *
+  Outage-L4                imp=  +74.70% dz=+27.46 win=1.00 Holm=5.7e-56 *
+  Outage-L6                imp=  +74.05% dz=+11.75 win=1.00 Holm=1.1e-41 *
+  Outage-L8                imp=  +71.29% dz=+4.62 win=0.97 Holm=3.4e-26 *
+  Outage after input step  imp=  -10.66% dz=-0.24 win=0.77 Holm=1.0e+00  
+  Drop20                   imp=   -1.74% dz=-0.39 win=0.30 Holm=1.0e+00  
+  Drop40                   imp=   -1.12% dz=-0.29 win=0.37 Holm=1.0e+00  
+  Drop60                   imp=   +3.73% dz=+0.54 win=0.73 Holm=2.5e-01  
+  Drop80                   imp=  +12.89% dz=+1.54 win=0.90 Holm=2.1e-07 *
+  SpeedNoise-0.1           imp=   +2.98% dz=+0.95 win=0.87 Holm=8.7e-04 *
+  SpeedNoise-1             imp=  +10.25% dz=+0.86 win=0.73 Holm=2.8e-03 *
+  SpeedNoise-16            imp=  +46.69% dz=+1.74 win=1.00 Holm=1.5e-08 *
+  MagGlitch-025            imp=  -73.61% dz=-0.94 win=0.00 Holm=9.7e-04 *
+  MagGlitch-05             imp=   -8.13% dz=-0.20 win=0.53 Holm=1.0e+00  
+  MagGlitch-15             imp=   -4.01% dz=-0.12 win=0.70 Holm=1.0e+00  
+  Combined-stress          imp=  +57.22% dz=+1.15 win=0.95 Holm=7.1e-07 *
+
+================ VELOCITY-RMSE win/loss counts per family (RJSI-EKF vs Huber) ====
+  family A: velocity global-Holm wins 1 (all effect-estimate wins 3), losses 0, of 7
+  family B: velocity global-Holm wins 0 (all effect-estimate wins 0), losses 1, of 6
+  family C: velocity global-Holm wins 0 (all effect-estimate wins 0), losses 0, of 3
+  family D: velocity global-Holm wins 5 (all effect-estimate wins 5), losses 0, of 6
+  family E: velocity global-Holm wins 4 (all effect-estimate wins 4), losses 0, of 4
+  family F: velocity global-Holm wins 3 (all effect-estimate wins 3), losses 0, of 3
+  family G: velocity global-Holm wins 0 (all effect-estimate wins 0), losses 0, of 3
+  family X: velocity global-Holm wins 0 (all effect-estimate wins 1), losses 0, of 1
+
+================ SUPERIORITY MAP (pos RMSE, RJSI-EKF vs baseline) ============
+  Step                     [main] RJSI=0.339 best_other=SR-UKF        (0.330) vsH= -0.36% vsBest= -2.83% parity vs Huber
+  Sinusoid                 [main] RJSI=0.337 best_other=SR-UKF        (0.329) vsH= -0.03% vsBest= -2.32% parity vs Huber
+  Exp-Tanh                 [main] RJSI=0.332 best_other=SR-UKF        (0.325) vsH= -0.05% vsBest= -2.17% parity vs Huber
+  RandomWalk               [main] RJSI=0.351 best_other=UKF           (0.342) vsH= -0.18% vsBest= -2.73% loss vs Huber
+  Chirp                    [main] RJSI=0.334 best_other=UKF           (0.326) vsH= -0.03% vsBest= -2.38% parity vs Huber
+  Multi-Step               [main] RJSI=0.340 best_other=SR-UKF        (0.333) vsH= -0.12% vsBest= -2.18% parity vs Huber
+  Abrupt                   [main] RJSI=0.347 best_other=UKF           (0.339) vsH= -0.25% vsBest= -2.20% loss vs Huber
+  PulseTrain               [main] RJSI=0.346 best_other=SR-UKF        (0.338) vsH= -0.07% vsBest= -2.46% parity vs Huber
+  HighNoiseSpeed           [main] RJSI=0.366 best_other=M-UIEKF       (0.365) vsH=+10.02% vsBest= -0.09% DECISIVE vs Huber
+  SpeedOutage              [main] RJSI=0.352 best_other=AEKF-AUG      (0.345) vsH= +0.76% vsBest= -1.93% win vs Huber
+  SpeedDegrad              [main] RJSI=0.357 best_other=UKF           (0.348) vsH= -0.22% vsBest= -2.62% parity vs Huber
+  NoSpeed                  [main] RJSI=0.364 best_other=AEKF-AUG      (0.361) vsH= +3.74% vsBest= -0.99% DECISIVE vs Huber
+  GainMismatch             [main] RJSI=0.336 best_other=SR-UKF        (0.328) vsH= -0.02% vsBest= -2.51% parity vs Huber
+  NoSpeed-Glitch           [new ] RJSI=0.392 best_other=Huber-EKF     (0.421) vsH= +6.91% vsBest= +6.91% DECISIVE vs Huber
+  RoughPos-Glitch          [new ] RJSI=0.633 best_other=Huber-EKF     (0.712) vsH=+11.04% vsBest=+11.04% DECISIVE vs Huber
+  VelDrop-Glitch           [new ] RJSI=0.364 best_other=Huber-EKF     (0.363) vsH= -0.08% vsBest= -0.08% parity vs Huber
+  MeasOutage               [new ] RJSI=2.163 best_other=AEKF-AUG      (2.189) vsH= +8.54% vsBest= +1.19% parity vs Huber
+  HighNoise-Glitch         [new ] RJSI=0.395 best_other=Huber-EKF     (0.428) vsH= +7.77% vsBest= +7.77% DECISIVE vs Huber
+  GlitchBurst              [new ] RJSI=0.472 best_other=MCEKF         (0.397) vsH= -1.47% vsBest=-19.01% parity vs Huber
+  Bias-Fault               [new ] RJSI=0.354 best_other=UKF           (0.346) vsH= -0.30% vsBest= -2.26% loss vs Huber
+  Bias-Fault-Glitch        [new ] RJSI=0.381 best_other=Huber-EKF     (0.380) vsH= -0.33% vsBest= -0.33% loss vs Huber
+  Ramp-Drift               [new ] RJSI=0.361 best_other=SR-UKF        (0.352) vsH= -0.19% vsBest= -2.53% loss vs Huber
+  NoSpeed-MS               [A   ] RJSI=0.371 best_other=AEKF-AUG      (0.366) vsH= +8.96% vsBest= -1.35% DECISIVE vs Huber
+  NoSpeed-Chirp            [A   ] RJSI=0.356 best_other=SR-UKF        (0.346) vsH= -0.41% vsBest= -2.88% parity vs Huber
+  NoSpeed-OU               [A   ] RJSI=0.363 best_other=AEKF-AUG      (0.361) vsH= +5.94% vsBest= -0.62% DECISIVE vs Huber
+  NoSpeed-BiasFault        [A   ] RJSI=0.377 best_other=AEKF-AUG      (0.374) vsH=+16.33% vsBest= -0.73% DECISIVE vs Huber
+  NoSpeed-RampDrift        [A   ] RJSI=0.374 best_other=AEKF-AUG      (0.371) vsH=+16.38% vsBest= -0.63% DECISIVE vs Huber
+  RoughPos-Clean           [A   ] RJSI=0.589 best_other=AEKF-AUG      (0.578) vsH=+11.59% vsBest= -1.81% DECISIVE vs Huber
+  NoSpeed-Large            [A   ] RJSI=0.406 best_other=AEKF-AUG      (0.384) vsH=+33.51% vsBest= -5.91% DECISIVE vs Huber
+  NoSpeed-Glitch1          [B   ] RJSI=0.382 best_other=Huber-EKF     (0.414) vsH= +7.68% vsBest= +7.68% DECISIVE vs Huber
+  NoSpeed-Glitch5          [B   ] RJSI=0.433 best_other=Huber-EKF     (0.460) vsH= +5.96% vsBest= +5.96% DECISIVE vs Huber
+  NoSpeed-Glitch10         [B   ] RJSI=0.501 best_other=Huber-EKF     (0.513) vsH= +2.47% vsBest= +2.47% win vs Huber
+  NoSpeed-Bursts           [B   ] RJSI=0.525 best_other=Huber-EKF     (0.521) vsH= -0.74% vsBest= -0.74% parity vs Huber
+  NoSpeed-StudentT         [B   ] RJSI=0.325 best_other=AEKF-AUG      (0.357) vsH=+11.06% vsBest= +9.02% DECISIVE vs Huber
+  WindGust-Glitch          [B   ] RJSI=0.390 best_other=Huber-EKF     (0.406) vsH= +4.12% vsBest= +4.12% DECISIVE vs Huber
+  GainDrift-NoSpeed        [C   ] RJSI=0.368 best_other=AEKF-AUG      (0.361) vsH=+10.18% vsBest= -1.88% DECISIVE vs Huber
+  Drag-NoSpeed             [C   ] RJSI=0.358 best_other=AEKF-AUG      (0.355) vsH= +4.73% vsBest= -0.77% DECISIVE vs Huber
+  Mismatch-Combo           [C   ] RJSI=0.384 best_other=Huber-EKF     (0.403) vsH= +4.60% vsBest= +4.60% DECISIVE vs Huber
+  Sustained-NoOutage       [D   ] RJSI=0.393 best_other=AEKF-AUG      (0.388) vsH=+30.12% vsBest= -1.16% DECISIVE vs Huber
+  Outage-L2                [D   ] RJSI=0.566 best_other=AEKF-AUG      (0.570) vsH=+32.86% vsBest= +0.69% DECISIVE vs Huber
+  Outage-L4                [D   ] RJSI=1.334 best_other=AEKF-AUG      (1.355) vsH=+27.22% vsBest= +1.55% DECISIVE vs Huber
+  Outage-L6                [D   ] RJSI=2.322 best_other=AEKF-AUG      (2.368) vsH=+22.53% vsBest= +1.94% DECISIVE vs Huber
+  Outage-L8                [D   ] RJSI=3.296 best_other=AEKF-AUG      (3.357) vsH=+18.96% vsBest= +1.82% DECISIVE vs Huber
+  Outage after input step  [D   ] RJSI=0.864 best_other=AEKF-AUG      (0.866) vsH=+14.83% vsBest= +0.22% DECISIVE vs Huber
+  Drop20                   [E   ] RJSI=0.341 best_other=SR-UKF        (0.333) vsH= -0.29% vsBest= -2.60% parity vs Huber
+  Drop40                   [E   ] RJSI=0.344 best_other=SR-UKF        (0.336) vsH= -0.08% vsBest= -2.46% parity vs Huber
+  Drop60                   [E   ] RJSI=0.339 best_other=SR-UKF        (0.332) vsH= +0.01% vsBest= -2.07% parity vs Huber
+  Drop80                   [E   ] RJSI=0.346 best_other=SR-UKF        (0.340) vsH= +1.02% vsBest= -1.88% win vs Huber
+  SpeedNoise-0.1           [F   ] RJSI=0.355 best_other=EKF           (0.347) vsH= -0.05% vsBest= -2.36% parity vs Huber
+  SpeedNoise-1             [F   ] RJSI=0.362 best_other=AEKF-AUG      (0.357) vsH= +5.34% vsBest= -1.40% DECISIVE vs Huber
+  SpeedNoise-16            [F   ] RJSI=0.368 best_other=AEKF-AUG      (0.367) vsH=+12.77% vsBest= -0.28% DECISIVE vs Huber
+  MagGlitch-025            [G   ] RJSI=0.384 best_other=Huber-EKF     (0.375) vsH= -2.46% vsBest= -2.46% loss vs Huber
+  MagGlitch-05             [G   ] RJSI=0.381 best_other=Huber-EKF     (0.379) vsH= -0.57% vsBest= -0.57% parity vs Huber
+  MagGlitch-15             [G   ] RJSI=0.404 best_other=Huber-EKF     (0.492) vsH=+17.81% vsBest=+17.81% DECISIVE vs Huber
+  Combined-stress          [X   ] RJSI=1.173 best_other=AEKF-AUG      (1.282) vsH=+14.07% vsBest= +8.48% parity vs Huber
+
+TOTAL: 27 decisive scenarios; 6 losses vs Huber-EKF, out of 55
