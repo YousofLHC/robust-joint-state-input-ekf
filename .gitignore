@@ -20,3 +20,24 @@ texput.log
 # OS files
 Thumbs.db
 Desktop.ini
+
+# LaTeX sources, journal class/fonts, and compiled PDFs are local deliverables,
+# not part of the public code-and-data release.
+*.tex
+*.cls
+*.sty
+*.bst
+*.bib
+*.pdf
+*.pag
+Fonts/
+
+# Generated simulation outputs; the released aggregate data live in data/
+repro_code/results/
+
+# Local notes, compile helpers, and archived legacy files
+_archive_from_AJCBuild/
+AEs-EMAIL.txt
+AI_REVIEW_PACKAGE_REPORT.md
+HOW_TO_COMPILE.txt
+COMPILE_HERE.bat
