@@ -474,6 +474,24 @@ def pseudo_hubel(nu, delta=DELTA):
     return nu / c, c
 
 
+def shape_innovation(nu, covariance, gamma=2.5, mode="componentwise"):
+    """Return a bounded innovation and its exact diagonal/scalar representation."""
+    nu = np.asarray(nu, dtype=float)
+    covariance = np.asarray(covariance, dtype=float)
+    if gamma <= 0.0 or not np.isfinite(gamma):
+        raise ValueError("gamma must be finite and positive")
+    if mode == "radial":
+        whitened = np.linalg.solve(np.linalg.cholesky(covariance), nu)
+        normalized_norm = float(np.linalg.norm(whitened))
+        weight = 1.0 / np.sqrt(1.0 + (normalized_norm / gamma) ** 2)
+        return weight * nu, weight * np.eye(len(nu))
+    if mode == "componentwise":
+        sigma = np.sqrt(np.clip(np.diag(covariance), 1e-12, None))
+        scale = np.sqrt(1.0 + (nu / (gamma * sigma)) ** 2)
+        return nu / scale, np.diag(1.0 / scale)
+    raise ValueError(f"Unknown robust innovation mode: {mode}")
+
+
 class BaseFilter:
     """Common shell: records xhat_hist, audits PSD of covariances each step."""
     name = "base"
@@ -502,12 +520,19 @@ class RJSIEKF(BaseFilter):
     d+ = d^- + beta K^d psi(nu).
 
     Ablation switches: robust, beta, use_cross, pd_in_pred, use_input.
+    Setting pd_in_pred=False disables the full input-covariance pathway,
+    including Pxd prediction and the resulting input gain, not only G Pd G'.
+    Optional adaptive_beta mode uses a signed two-sided CUSUM of standardized
+    input increments to select a temporary beta in [beta, beta_max].
     """
     name = "RJSI-EKF"
     estimates_input = True
 
     def __init__(self, pos_only=False, Qd=0.05, beta=0.5, robust=True,
-                 use_cross=True, pd_in_pred=True, use_input=True, gamma=2.5):
+                 use_cross=True, pd_in_pred=True, use_input=True, gamma=2.5,
+                 robust_mode="componentwise", adaptive_beta=False,
+                 beta_max=0.7, cusum_reference=1.5, cusum_threshold=4.0,
+                 adaptive_hold_steps=1):
         super().__init__(pos_only)
         self.Qd = float(Qd)
         self.beta = float(beta)
@@ -516,6 +541,20 @@ class RJSIEKF(BaseFilter):
         self.pd_in_pred = pd_in_pred
         self.use_input = use_input
         self.gamma = gamma
+        if robust_mode not in ("componentwise", "radial"):
+            raise ValueError(f"Unknown robust innovation mode: {robust_mode}")
+        self.robust_mode = robust_mode
+        if not 0.0 <= beta <= 1.0 or not beta <= beta_max <= 1.0:
+            raise ValueError("Require 0 <= beta <= beta_max <= 1")
+        if cusum_reference < 0.0 or cusum_threshold <= 0.0:
+            raise ValueError("CUSUM reference must be nonnegative and threshold positive")
+        if int(adaptive_hold_steps) != adaptive_hold_steps or adaptive_hold_steps < 1:
+            raise ValueError("Adaptive beta hold duration must be a positive integer")
+        self.adaptive_beta = bool(adaptive_beta)
+        self.beta_max = float(beta_max)
+        self.cusum_reference = float(cusum_reference)
+        self.cusum_threshold = float(cusum_threshold)
+        self.adaptive_hold_steps = int(adaptive_hold_steps)
         self.reset()
 
     def reset(self):
@@ -524,11 +563,17 @@ class RJSIEKF(BaseFilter):
         self.d = D0
         self.Pd = PD0
         self.Pxd = np.zeros(4)
+        self.input_change_score = 0.0
+        self.input_change_score_positive = 0.0
+        self.input_change_score_negative = 0.0
+        self.beta_hold_remaining = 0
         self.H = H_mat(self.pos_only)
         self.R = np.diag([0.25, 0.25]) if self.pos_only else R_BASE.copy()
         self.xh = np.zeros((N_STEPS + 1, 4))
         self.dh = np.zeros(N_STEPS + 1)
         self.Pdh = np.zeros(N_STEPS + 1)
+        self.beta_hist = np.full(N_STEPS + 1, self.beta)
+        self.cusum_hist = np.zeros(N_STEPS + 1)
         self.xh[0] = self.x
         self.dh[0] = self.d
 
@@ -554,31 +599,66 @@ class RJSIEKF(BaseFilter):
         # --- innovation, gains
         nu = yk - H @ x_pred
         S = H @ Pxm @ H.T + R + EPS * np.eye(self.p)
-        Sinv = np.linalg.inv(S)
-        Kx = Pxm @ H.T @ Sinv
-        Kd = Pxdm @ H.T @ Sinv
+        Kx = np.linalg.solve(S, H @ Pxm).T
+        Kd = np.linalg.solve(S, H @ Pxdm)
 
         # --- robust shaping (scale-equivariant normalized pseudo-Huber)
         if self.robust:
-            sig = np.sqrt(np.clip(np.diag(S), 1e-12, None))
-            c = np.sqrt(1.0 + (nu / (self.gamma * sig)) ** 2)
-            psi = nu / c
-            Dm = np.diag(1.0 / c)
+            psi, Dm = shape_innovation(
+                nu, S, gamma=self.gamma, mode=self.robust_mode
+            )
         else:
             psi = nu
             Dm = np.eye(self.p)
 
+        beta_applied = self.beta
+        change_detected = False
+        if self.adaptive_beta and self.use_input:
+            input_innovation_sd = np.sqrt(
+                max(float(Kd @ S @ Kd), 1e-12)
+            )
+            normalized_input_increment = float(Kd @ psi) / input_innovation_sd
+            self.input_change_score_positive = max(
+                0.0,
+                self.input_change_score_positive
+                + normalized_input_increment
+                - self.cusum_reference,
+            )
+            self.input_change_score_negative = max(
+                0.0,
+                self.input_change_score_negative
+                - normalized_input_increment
+                - self.cusum_reference,
+            )
+            self.input_change_score = max(
+                self.input_change_score_positive,
+                self.input_change_score_negative,
+            )
+            if self.input_change_score >= self.cusum_threshold:
+                change_detected = True
+                self.input_change_score_positive = 0.0
+                self.input_change_score_negative = 0.0
+                self.input_change_score = 0.0
+                self.beta_hold_remaining = max(
+                    self.beta_hold_remaining, self.adaptive_hold_steps - 1
+                )
+                beta_applied = self.beta_max
+        if self.adaptive_beta and self.use_input and self.beta_hold_remaining > 0:
+            beta_applied = self.beta_max
+            if not change_detected:
+                self.beta_hold_remaining -= 1
+
         # --- mean updates
         x_new = x_pred + Kx @ psi
         if self.use_input:
-            d_new = self.d + self.beta * (Kd @ psi)
+            d_new = self.d + beta_applied * (Kd @ psi)
         else:
             d_new = self.d
 
         # --- D-consistent joint Joseph update (gain actually applied to the mean)
         Kbar = np.zeros((5, self.p))
         Kbar[:4, :] = Kx
-        Kbar[4, :] = self.beta * Kd if self.use_input else 0.0
+        Kbar[4, :] = beta_applied * Kd if self.use_input else 0.0
         C = Kbar @ Dm
         Hbar = np.zeros((self.p, 5))
         Hbar[:, :4] = H
@@ -602,6 +682,8 @@ class RJSIEKF(BaseFilter):
         self.xh[k + 1] = self.x
         self.dh[k + 1] = self.d
         self.Pdh[k + 1] = self.Pd
+        self.beta_hist[k + 1] = beta_applied
+        self.cusum_hist[k + 1] = self.input_change_score
 
     def run(self, data):
         y, Rs = data["y"], data["R_filters"]
@@ -609,6 +691,7 @@ class RJSIEKF(BaseFilter):
         for k in range(N_STEPS):
             self.step(k, y[k], Rs[k])
         return {"xhat": self.xh, "dhat": self.dh, "Pd": self.Pdh,
+                "beta": self.beta_hist, "cusum": self.cusum_hist,
                 "min_eig": self.min_eig, "npsd_fail": self.npsd_fail}
 
 

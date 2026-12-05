@@ -1,6 +1,6 @@
 """Scenario set 3: applicability-domain scenario registry.
 
-30 new scenario points in 8 families probe conditions under which joint
+33 new scenario points in 8 families probe conditions under which joint
 input reconstruction and robustification may be useful. This expanded set is
 exploratory rather than a prospectively registered confirmatory benchmark:
 
@@ -69,7 +69,7 @@ def _dropout_mask_builder(p):
 
 def outage_windows(L):
     """Four outage windows of length L s centred in each multi-step plateau."""
-    centres = [20.0, 40.0, 60.0, 80.0]
+    centres = [30.0, 50.0, 70.0, 90.0]
     return [(c - L / 2, c + L / 2) for c in centres]
 
 
@@ -159,13 +159,14 @@ def build_battery3():
     add("Sustained-NoOutage", d_sustained_arr(), {"pos_only": True}, "D", 0.0,
         "S anchor: position-only, sustained 0.8 m/s^2 maneuver, no outage "
         "(L = 0 anchor of the outage dose-response)")
+    # Missing measurements at k affect state row k+1, so metric windows shift by DT.
     for L in [2, 4, 6, 8]:
         wins = [(c - L / 2, c + L / 2) for c in [30.0, 50.0, 70.0, 90.0]]
         add(f"Outage-L{L}", d_sustained_arr(),
             {"pos_only": True, "miss": _outage_mask(wins)}, "D", float(L),
             f"S+O: position-only, sustained 0.8 m/s^2 maneuver, four announced "
             f"{L}-s measurement outages (t=30/50/70/90)", n_trials=40,
-            out_windows=[(t0, t1 + 1.0) for (t0, t1) in wins])
+            out_windows=[(t0 + DT, t1 + DT) for (t0, t1) in wins])
     # Boundary marker (kept for honesty): the outage strikes 5 s AFTER the
     # level change at t=10 s, while the damped input estimate is still in its
     # transient. Documents the tracking-speed / robustness trade-off of beta.
@@ -173,7 +174,7 @@ def build_battery3():
         {"pos_only": True, "miss": _outage_mask([(15.0, 21.0)])}, "D", None,
         "S+O boundary: position-only, multi-step input, one 6-s outage "
         "starting 5 s after the first level change (d_hat still transient)",
-        MS_PLATEAU, out_windows=[(15.0, 22.0)])
+        MS_PLATEAU, out_windows=[(15.0 + DT, 21.0 + DT)])
 
     # ---------------- E: speed-dropout dose-response (full sensing) -----------
     for p in [0.2, 0.4, 0.6, 0.8]:
@@ -207,7 +208,7 @@ def build_battery3():
         "X", None,
         "X: position-only + sustained 0.8 m/s^2 fault + drag + 2% glitches "
         "+ 6-s measurement blackout at t=40 s", n_trials=40,
-        out_windows=[(37.0, 44.0)])
+        out_windows=[(37.0 + DT, 43.0 + DT)])
 
     return S
 

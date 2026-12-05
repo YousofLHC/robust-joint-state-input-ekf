@@ -97,6 +97,26 @@ All runs use fixed seeds and shared-noise pairing. The aggregate CSVs support re
 the statistics and most figures without the full simulation. The event-aligned
 trajectory source is included; rerunning the scenario-set-3 simulation recreates it.
 
+## Additional source code
+
+- `repro_code/run_adaptive_beta_study.py` and
+  `repro_code/run_radial_robust_study.py` are exploratory alternatives, not part
+  of the manuscript's confirmatory results. Their generated trials and figures
+  are excluded from this public code release. In the latest separate-seed
+  adaptive-beta study, the selected CUSUM threshold was 6 with a one-update
+  hold; the overall paired position-RMSE change was -0.000012 m (adaptive
+  minus fixed, 95% CI [-0.000041, +0.000018] m). This does not establish an
+  improvement.
+- `repro_code/real_data/run_urbannav_real_validation.py` is an optional,
+  separate real-data script. The UrbanNav files are not included; place
+  authorized local copies under `Real_Data/UrbanNav-HK-Medium-Urban-1/` and
+  check redistribution terms before sharing any data or outputs.
+- `Supplement/scripts/` contains numerical and bibliography audit utilities.
+  The manuscript, theory supplement, and bibliography inputs are intentionally
+  not included here. `paired_demo.py` uses the released trial table in `data/`;
+  scripts that inspect manuscript or bibliography files require those inputs
+  to be supplied locally.
+
 ## Figures and typography
 
 The PDF figures are drawn at their final print width (7 in ≈ the journal text width),

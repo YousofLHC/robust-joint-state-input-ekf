@@ -34,6 +34,13 @@ Fonts/
 
 # Generated simulation outputs; the released aggregate data live in data/
 repro_code/results/
+repro_code/real_data/results/
+
+# Local supplement-audit outputs; source manuscripts and bibliography are not released
+Supplement/bibliography_audit.csv
+Supplement/equation_source_audit.csv
+Supplement/missing_citations_audit.csv
+Supplement/citation_coverage.csv
 
 # Local notes, compile helpers, and archived legacy files
 _archive_from_AJCBuild/

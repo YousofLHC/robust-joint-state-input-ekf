@@ -1,4 +1,4 @@
-"""Run targeted beta-delay and input-covariance prediction studies."""
+"""Run targeted beta-delay and joint input-covariance pathway studies."""
 import csv
 import os
 import sys

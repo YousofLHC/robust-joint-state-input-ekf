@@ -28,6 +28,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 ALL = pd.read_csv(DATA / "all_trials_with_b3.csv")
 MAP = pd.read_csv(DATA / "superiority_map.csv")
+OUTAGE_STATS = pd.read_csv(DATA / "outage_window_stats.csv")
 GLOBAL_HOLM = {
     (row.baseline, row.scenario): row.holm_global
     for row in MAP.itertuples()
@@ -147,6 +148,16 @@ print("wrote dose_response_curves.pdf")
 # ------------------------------------------------------ step/outage local detail
 trajectory_file = R / "trajs_b3" / "Outage-after-step.npz"
 if trajectory_file.exists():
+    outage_gain = OUTAGE_STATS.loc[
+        (OUTAGE_STATS.scenario == "Outage-after-step")
+        & (OUTAGE_STATS.baseline == "Huber-EKF"),
+        "imp_pct",
+    ]
+    if len(outage_gain) != 1:
+        raise ValueError(
+            "Expected one paired outage-window result for "
+            "Outage-after-step vs Huber-EKF"
+        )
     z = np.load(trajectory_file)
     xt, time = z['x_true'], np.arange(1001) * DT
     step_time, outage = 10.0, (15.0, 21.0)
@@ -189,7 +200,8 @@ if trajectory_file.exists():
         ax.axvline(step_time, color="0.25", lw=1.0, ls="--")
     ax1.set_ylabel("position error (m)")
     ax1.set_title("(b) Position error")
-    ax1.text(0.98, 0.05, "RJSI-EKF: +16.5% vs Huber-EKF\n(blackout window)",
+    ax1.text(0.98, 0.05,
+             f"RJSI-EKF: {outage_gain.iloc[0]:+.1f}% vs Huber-EKF\n(blackout window)",
              transform=ax1.transAxes, ha="right", va="bottom", fontsize=8.5,
              color=C_PROP, fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=C_PROP,
