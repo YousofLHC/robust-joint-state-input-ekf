@@ -112,4 +112,4 @@ After approval, conduct a reproducible literature/novelty audit before changing 
 
 **Decision requested:** Approve or decline Phase 1 under the bounded protocol above. No Phase 1 search, estimator change, manuscript revision, or confirmatory campaign has been started.
 
-**Commit reference:** Baseline commit: `862c6770fbff72d8b1c5752252af8a43cd8462f4`. The audit deliverable commit is recorded in the accompanying local Git history; its SHA is reported in the handoff so this report need not contain a self-referential commit hash.
+**Commit reference:** Baseline commit: `862c6770fbff72d8b1c5752252af8a43cd8462f4`; Phase 0 audit payload commit: `82cd6173ee202e53f2d8ec1fb79545fe5fde59bc`. This report's commit-reference finalization is in the subsequent local commit reported in the handoff.

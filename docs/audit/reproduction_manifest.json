@@ -5,6 +5,7 @@
   "repository": {
     "branch": "audit/phase-0-20261206",
     "baseline_commit": "862c6770fbff72d8b1c5752252af8a43cd8462f4",
+    "audit_payload_commit": "82cd6173ee202e53f2d8ec1fb79545fe5fde59bc",
     "remote_present": true,
     "baseline_tag": "v0-baseline-audit",
     "tag_created": true,
