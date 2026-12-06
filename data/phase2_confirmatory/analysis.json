@@ -1,0 +1,631 @@
+{
+  "status": "complete",
+  "missing_trial_rows": [],
+  "primary_endpoint": "input_rmse",
+  "log_ratio_definition": "log(RMSE_robust / RMSE_gaussian)",
+  "alpha_family": 0.05,
+  "primary": [
+    {
+      "cell": "full_gaussian",
+      "status": "complete",
+      "expected_replicates": 2566,
+      "observed_replicates": 2566,
+      "missing_replicates": [],
+      "failed_primary_replicates": [],
+      "complete_pair_descriptive": {
+        "n": 2566,
+        "mean_log_ratio": 0.0011651682903885572,
+        "sd_log_ratio": 0.003824362849866135,
+        "median_log_ratio": 0.001260067155098854,
+        "quantiles_log_ratio": {
+          "q025": -0.0064491332205168506,
+          "q25": -0.0013414917446897268,
+          "q75": 0.0036791194001935534,
+          "q975": 0.008560896612781088
+        },
+        "geometric_rmse_ratio": 1.0011658473626799,
+        "geometric_rmse_ratio_representable": true
+      },
+      "superiority_test": {
+        "n": 2566,
+        "mean": 0.0011651682903885572,
+        "sd": 0.003824362849866135,
+        "t": 15.433267800652361,
+        "p": 1.8704119132579515e-51,
+        "p_holm": 3.740823826515903e-51
+      },
+      "superiority_ci_log_ratio_bonferroni": [
+        0.000976465428833456,
+        0.0013538711519436584
+      ],
+      "superiority_ci_ratio_bonferroni": [
+        1.0009769423264123,
+        1.001354788049232
+      ],
+      "noninferiority_test": {
+        "n": 2566,
+        "mean": 0.0011651682903885572,
+        "sd": 0.003824362849866135,
+        "t": -630.8181586036249,
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "noninferiority_upper_log_ratio_bonferroni": 0.0013344872980731604,
+      "noninferiority_upper_ratio_bonferroni": 1.001335378122468,
+      "equivalence": {
+        "lower_bound_test_p": 0.0,
+        "upper_bound_test_p": 0.0,
+        "tost_p": 0.0,
+        "ci90_log_ratio": [
+          0.0010409416037878815,
+          0.001289394976989233
+        ],
+        "ci90_ratio": [
+          1.001041483571535,
+          1.0012902266040862
+        ],
+        "tost_p_holm": 0.0
+      }
+    },
+    {
+      "cell": "full_outlier",
+      "status": "complete",
+      "expected_replicates": 2566,
+      "observed_replicates": 2566,
+      "missing_replicates": [],
+      "failed_primary_replicates": [],
+      "complete_pair_descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.02526176768134202,
+        "sd_log_ratio": 0.017116587868175694,
+        "median_log_ratio": -0.023054860910374453,
+        "quantiles_log_ratio": {
+          "q025": -0.06990302339853391,
+          "q25": -0.03310207602199894,
+          "q75": -0.014271129634280233,
+          "q975": -0.0008012039866792664
+        },
+        "geometric_rmse_ratio": 0.9750546408264041,
+        "geometric_rmse_ratio_representable": true
+      },
+      "superiority_test": {
+        "n": 2566,
+        "mean": -0.02526176768134202,
+        "sd": 0.017116587868175694,
+        "t": -74.76095991391838,
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "superiority_ci_log_ratio_bonferroni": [
+        -0.026106339506135563,
+        -0.024417195856548474
+      ],
+      "superiority_ci_ratio_bonferroni": [
+        0.9742314848052492,
+        0.9758784923556038
+      ],
+      "noninferiority_test": {
+        "n": 2566,
+        "mean": -0.02526176768134202,
+        "sd": 0.017116587868175694,
+        "t": -219.15305288524561,
+        "p": 0.0,
+        "p_holm": 0.0
+      },
+      "noninferiority_upper_log_ratio_bonferroni": -0.0245039515988834,
+      "noninferiority_upper_ratio_bonferroni": 0.975793832964968,
+      "equivalence": null
+    },
+    {
+      "cell": "position_gaussian",
+      "status": "complete",
+      "expected_replicates": 2566,
+      "observed_replicates": 2566,
+      "missing_replicates": [],
+      "failed_primary_replicates": [],
+      "complete_pair_descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.006008957950950546,
+        "sd_log_ratio": 0.16180026612142784,
+        "median_log_ratio": 0.0010857613548702627,
+        "quantiles_log_ratio": {
+          "q025": -0.02784882921555981,
+          "q25": -0.0066034156570157765,
+          "q75": 0.0071949714548038,
+          "q975": 0.02104974435777912
+        },
+        "geometric_rmse_ratio": 0.9940090597296516,
+        "geometric_rmse_ratio_representable": true
+      },
+      "superiority_test": {
+        "n": 2566,
+        "mean": -0.006008957950950546,
+        "sd": 0.16180026612142784,
+        "t": -1.881257565167094,
+        "p": 0.060050062576991615,
+        "p_holm": 0.060050062576991615
+      },
+      "superiority_ci_log_ratio_bonferroni": [
+        -0.013992555328108171,
+        0.0019746394262070786
+      ],
+      "superiority_ci_ratio_bonferroni": [
+        0.9861048854628587,
+        1.001976590310525
+      ],
+      "noninferiority_test": {
+        "n": 2566,
+        "mean": -0.006008957950950546,
+        "sd": 0.16180026612142784,
+        "t": -17.15626301515013,
+        "p": 7.633949098939205e-63,
+        "p_holm": 7.633949098939205e-63
+      },
+      "noninferiority_upper_log_ratio_bonferroni": 0.0011545517834209776,
+      "noninferiority_upper_ratio_bonferroni": 1.0011552185349062,
+      "equivalence": {
+        "lower_bound_test_p": 6.816032399419812e-40,
+        "upper_bound_test_p": 7.633949098939205e-63,
+        "tost_p": 6.816032399419812e-40,
+        "ci90_log_ratio": [
+          -0.011264712109339593,
+          -0.0007532037925614991
+        ],
+        "ci90_ratio": [
+          0.9887984971926161,
+          0.999247079794211
+        ],
+        "tost_p_holm": 6.816032399419812e-40
+      }
+    },
+    {
+      "cell": "position_outlier",
+      "status": "complete",
+      "expected_replicates": 2566,
+      "observed_replicates": 2566,
+      "missing_replicates": [],
+      "failed_primary_replicates": [],
+      "complete_pair_descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.4305606733651548,
+        "sd_log_ratio": 0.5981525599450294,
+        "median_log_ratio": -0.2343291110242255,
+        "quantiles_log_ratio": {
+          "q025": -1.597578840847351,
+          "q25": -0.9058421907245094,
+          "q75": -0.10186956895495602,
+          "q975": 0.8576940283437499
+        },
+        "geometric_rmse_ratio": 0.6501444738262786,
+        "geometric_rmse_ratio_representable": true
+      },
+      "superiority_test": {
+        "n": 2566,
+        "mean": -0.4305606733651548,
+        "sd": 0.5981525599450294,
+        "t": -36.46285915452389,
+        "p": 6.682001322577711e-235,
+        "p_holm": 2.0046003967733133e-234
+      },
+      "superiority_ci_log_ratio_bonferroni": [
+        -0.4600748968160199,
+        -0.4010464499142897
+      ],
+      "superiority_ci_ratio_bonferroni": [
+        0.6312363661424312,
+        0.6696189565724008
+      ],
+      "noninferiority_test": {
+        "n": 2566,
+        "mean": -0.4305606733651548,
+        "sd": 0.5981525599450294,
+        "t": -40.59474809443021,
+        "p": 5.304820289067998e-279,
+        "p_holm": 1.0609640578135995e-278
+      },
+      "noninferiority_upper_log_ratio_bonferroni": -0.40407819723257693,
+      "noninferiority_upper_ratio_bonferroni": 0.6675919153875037,
+      "equivalence": null
+    }
+  ],
+  "secondary": [
+    {
+      "cell": "full_gaussian",
+      "metric": "position_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": 0.01772239372478651,
+        "sd_log_ratio": 0.011389711682699666,
+        "median_log_ratio": 0.01719668376466832,
+        "quantiles_log_ratio": {
+          "q025": -0.0025683674870881634,
+          "q25": 0.010239189149176486,
+          "q75": 0.024290647921538566,
+          "q975": 0.04019786171740852
+        },
+        "geometric_rmse_ratio": 1.017880367187217,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        0.01728149638761705,
+        0.018163291061955973
+      ],
+      "ci95_ratio": [
+        1.0174316853623462,
+        1.0183292468783256
+      ],
+      "test": {
+        "n": 2566,
+        "mean": 0.01772239372478651,
+        "sd": 0.011389711682699666,
+        "t": 78.82028051934836,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    {
+      "cell": "full_gaussian",
+      "metric": "velocity_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": 0.01744065870533249,
+        "sd_log_ratio": 0.009751269910354845,
+        "median_log_ratio": 0.017174999416139425,
+        "quantiles_log_ratio": {
+          "q025": -0.0013388451668659984,
+          "q25": 0.01090212058859985,
+          "q75": 0.023850563526074953,
+          "q975": 0.03733666831116911
+        },
+        "geometric_rmse_ratio": 1.0175936350353063,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        0.01706318567903749,
+        0.017818131731627492
+      ],
+      "ci95_ratio": [
+        1.0172095933735952,
+        1.0179778216897495
+      ],
+      "test": {
+        "n": 2566,
+        "mean": 0.01744065870533249,
+        "sd": 0.009751269910354845,
+        "t": 90.60038263753201,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    {
+      "cell": "full_outlier",
+      "metric": "position_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.3948021544737143,
+        "sd_log_ratio": 0.035932170300828487,
+        "median_log_ratio": -0.3951851191003887,
+        "quantiles_log_ratio": {
+          "q025": -0.46406399319452235,
+          "q25": -0.418989550208703,
+          "q75": -0.3705925203212984,
+          "q975": -0.32371285426136565
+        },
+        "geometric_rmse_ratio": 0.6738133370165297,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        -0.3961930938272028,
+        -0.3934112151202258
+      ],
+      "ci95_ratio": [
+        0.6728767550445307,
+        0.6747512226236798
+      ],
+      "test": {
+        "n": 2566,
+        "mean": -0.3948021544737143,
+        "sd": 0.035932170300828487,
+        "t": -556.5758915493266,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    {
+      "cell": "full_outlier",
+      "metric": "velocity_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.33579844617068993,
+        "sd_log_ratio": 0.03335781585327747,
+        "median_log_ratio": -0.335550991439562,
+        "quantiles_log_ratio": {
+          "q025": -0.40177442686039877,
+          "q25": -0.3582042849439649,
+          "q75": -0.31328422758554775,
+          "q975": -0.27056809582930896
+        },
+        "geometric_rmse_ratio": 0.7147671553559285,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        -0.33708973190234187,
+        -0.334507160439038
+      ],
+      "ci95_ratio": [
+        0.7138447823784617,
+        0.7156907201497826
+      ],
+      "test": {
+        "n": 2566,
+        "mean": -0.33579844617068993,
+        "sd": 0.03335781585327747,
+        "t": -509.92863606911675,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    {
+      "cell": "position_gaussian",
+      "metric": "position_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": 0.005625469958639096,
+        "sd_log_ratio": 0.010293828003144276,
+        "median_log_ratio": 0.005016092083378831,
+        "quantiles_log_ratio": {
+          "q025": -0.01281114896803176,
+          "q25": -0.0011166309007376585,
+          "q75": 0.011903482667051074,
+          "q975": 0.0266967888547245
+        },
+        "geometric_rmse_ratio": 1.005641322627063,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        0.005226994432453432,
+        0.00602394548482476
+      ],
+      "ci95_ratio": [
+        1.0052406790005164,
+        1.0060421259321013
+      ],
+      "test": {
+        "n": 2566,
+        "mean": 0.005625469958639096,
+        "sd": 0.010293828003144276,
+        "t": 27.682813593749813,
+        "p": 8.164521284602651e-148,
+        "p_holm": 1.6329042569205303e-147
+      }
+    },
+    {
+      "cell": "position_gaussian",
+      "metric": "velocity_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.025540604605038437,
+        "sd_log_ratio": 0.190570691278372,
+        "median_log_ratio": -0.020135183251334787,
+        "quantiles_log_ratio": {
+          "q025": -0.050351729068558754,
+          "q25": -0.02733326848322612,
+          "q75": -0.011346835269617966,
+          "q975": 0.0086760148802709
+        },
+        "geometric_rmse_ratio": 0.9747827974916611,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        -0.03291762280074947,
+        -0.018163586409327408
+      ],
+      "ci95_ratio": [
+        0.9676182659886877,
+        0.982000377302486
+      ],
+      "test": {
+        "n": 2566,
+        "mean": -0.025540604605038437,
+        "sd": 0.190570691278372,
+        "t": -6.788962198283994,
+        "p": 1.3981268461650556e-11,
+        "p_holm": 1.3981268461650556e-11
+      }
+    },
+    {
+      "cell": "position_outlier",
+      "metric": "position_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.4294373998093672,
+        "sd_log_ratio": 0.034540157823186146,
+        "median_log_ratio": -0.4301091169504898,
+        "quantiles_log_ratio": {
+          "q025": -0.49596993460037153,
+          "q25": -0.4524463349040195,
+          "q75": -0.40813475081981676,
+          "q975": -0.36170344269415955
+        },
+        "geometric_rmse_ratio": 0.6508751742325611,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        -0.43077445416455223,
+        -0.42810034545418213
+      ],
+      "ci95_ratio": [
+        0.6500055002764078,
+        0.6517460117677761
+      ],
+      "test": {
+        "n": 2566,
+        "mean": -0.4294373998093672,
+        "sd": 0.034540157823186146,
+        "t": -629.8017643304831,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    },
+    {
+      "cell": "position_outlier",
+      "metric": "velocity_rmse",
+      "status": "complete",
+      "failed_replicates": [],
+      "descriptive": {
+        "n": 2566,
+        "mean_log_ratio": -0.5893996584441324,
+        "sd_log_ratio": 0.6351212712169461,
+        "median_log_ratio": -0.3985698983064605,
+        "quantiles_log_ratio": {
+          "q025": -1.7467028083732348,
+          "q25": -1.1162836576060335,
+          "q75": -0.30519828217937245,
+          "q975": 0.8679501240138308
+        },
+        "geometric_rmse_ratio": 0.5546601703516211,
+        "geometric_rmse_ratio_representable": true
+      },
+      "ci95_log_ratio": [
+        -0.6139852919579795,
+        -0.5648140249302854
+      ],
+      "ci95_ratio": [
+        0.5411897663984916,
+        0.5684658574049245
+      ],
+      "test": {
+        "n": 2566,
+        "mean": -0.5893996584441324,
+        "sd": 0.6351212712169461,
+        "t": -47.009057901047875,
+        "p": 0.0,
+        "p_holm": 0.0
+      }
+    }
+  ],
+  "descriptive_aekf_aug": [
+    {
+      "cell": "full_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "input_rmse",
+      "n_usable": 2566,
+      "mean": 0.19578014392883797,
+      "sd": 0.01622770495601892,
+      "failed_runs": 0
+    },
+    {
+      "cell": "full_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "position_rmse",
+      "n_usable": 2566,
+      "mean": 0.3305334152049959,
+      "sd": 0.01256752241727454,
+      "failed_runs": 0
+    },
+    {
+      "cell": "full_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "velocity_rmse",
+      "n_usable": 2566,
+      "mean": 0.07912056341668058,
+      "sd": 0.002044035415908785,
+      "failed_runs": 0
+    },
+    {
+      "cell": "full_outlier",
+      "method": "AEKF-AUG",
+      "metric": "input_rmse",
+      "n_usable": 2566,
+      "mean": 0.2150428035952753,
+      "sd": 0.017103149431694005,
+      "failed_runs": 0
+    },
+    {
+      "cell": "full_outlier",
+      "method": "AEKF-AUG",
+      "metric": "position_rmse",
+      "n_usable": 2566,
+      "mean": 0.574553202880317,
+      "sd": 0.029522362858755324,
+      "failed_runs": 0
+    },
+    {
+      "cell": "full_outlier",
+      "method": "AEKF-AUG",
+      "metric": "velocity_rmse",
+      "n_usable": 2566,
+      "mean": 0.1460332598876583,
+      "sd": 0.007670295541624599,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "input_rmse",
+      "n_usable": 2566,
+      "mean": 0.2784884671665949,
+      "sd": 0.13308378463988926,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "position_rmse",
+      "n_usable": 2566,
+      "mean": 0.35481213374779896,
+      "sd": 0.012633883813345747,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_gaussian",
+      "method": "AEKF-AUG",
+      "metric": "velocity_rmse",
+      "n_usable": 2566,
+      "mean": 0.6717000783306157,
+      "sd": 0.531530828367021,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_outlier",
+      "method": "AEKF-AUG",
+      "metric": "input_rmse",
+      "n_usable": 2566,
+      "mean": 0.4194333163769111,
+      "sd": 0.15051756406683806,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_outlier",
+      "method": "AEKF-AUG",
+      "metric": "position_rmse",
+      "n_usable": 2566,
+      "mean": 0.6419825692704182,
+      "sd": 0.030673500846929262,
+      "failed_runs": 0
+    },
+    {
+      "cell": "position_outlier",
+      "method": "AEKF-AUG",
+      "metric": "velocity_rmse",
+      "n_usable": 2566,
+      "mean": 1.1490898651508554,
+      "sd": 0.6205168105320615,
+      "failed_runs": 0
+    }
+  ]
+}

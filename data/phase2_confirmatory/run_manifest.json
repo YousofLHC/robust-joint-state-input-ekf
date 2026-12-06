@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-06T11:52:02.444324+00:00",
+  "protocol_tag": "phase2-confirmatory-v1.0",
+  "commit": "bf14b73dec7c5ae3bad60efdee6fbfeb4a8ed3be",
+  "hashes": {
+    ".gitattributes": "7be7840d2801e0850024054686957d256626e544cab9e6a31a5b35f7a5fc150e",
+    "data/phase2_confirmatory_seed_registry.csv": "b96be70c10ec90059debbe9c01b2791056a4048c4bfbe287f590dcc9e84f2585",
+    "protocols/phase2_confirmatory_protocol.md": "46e718b6428b7dc33a8bded77000e8bf6b7d08fb5e897038845bb11f66e50d59",
+    "repro_code/analyze_phase2_confirmatory.py": "80bf93401212f953687d2bd8ba7561fbe162a40093db763a90d64f64ab0e5759",
+    "repro_code/build_phase2_manifest.py": "44c6de55c7434fa2b19c11ba0219dcc1dd123156d7ec2898e2e087c168705156",
+    "repro_code/core.py": "3b79af38b431cb2fe12dbd25ba8d1efd4b61c21130cfb23a71c5dff0dce60581",
+    "repro_code/generate_phase2_confirmatory_registry.py": "b350e071559cbb023bfc17be33b287100b3bbf92083c12f26c98e1f7f230fa84",
+    "repro_code/phase2_confirmatory_config.json": "072e4af5415bd7bda74bb5cc08468bee5d4b59961e0d3a0b17de0a8ca74b1e9f",
+    "repro_code/run_phase2_confirmatory.py": "fc31b262a2ff1ed31032efe3b3631ea30077c0ff2d3e410c8acfdcd922cd75b1",
+    "repro_code/run_phase2_power_pilot.py": "06513c9ac3ce83a493dba27350507cfb5d82c6cf5cc708a1ce66cf47565c6f72",
+    "repro_code/test_cholupdate.py": "34b78aae3072419f166308eea72d9a8983e13aad3f27521d7546718a526a0689",
+    "repro_code/test_phase2_confirmatory_analysis.py": "b84402b2fb639eb21a8f1b6af73d1cd840e59e04e6a0a850cc72f16531e0bf4f",
+    "repro_code/test_phase2_confirmatory_registry.py": "0fcb0ed5b80b7edc31bfa7be4f884fe1f6b77b97ea71c5bb3886646143df6674",
+    "repro_code/test_phase2_manifest.py": "2f23cbe531d3efc0afbce1a09644c337de7c52cb06b688d0eecf6cb76cb6a49b",
+    "repro_code/test_phase2_power_pilot.py": "17c9457ef372cdc42bfab965b3bcdbea09151ed79953552f7ef1b716ac612de4",
+    "repro_code/test_robust_innovation.py": "bf0110e1239389b3d566cafa24634672e559bcb903f6ed57e9172e231968f9e2"
+  },
+  "registry_sha256": "b96be70c10ec90059debbe9c01b2791056a4048c4bfbe287f590dcc9e84f2585",
+  "config_sha256": "072e4af5415bd7bda74bb5cc08468bee5d4b59961e0d3a0b17de0a8ca74b1e9f",
+  "environment": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "blas_configuration": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-gyw78c0h/cp314-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include\n    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-gyw78c0h/cp314-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=24\n    pc file directory: D:/a/numpy-release/numpy-release/.openblas\n    version: 0.3.30\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-gyw78c0h/cp314-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include\n    lib directory: C:/Users/runneradmin/AppData/Local/Temp/cibw-run-gyw78c0h/cp314-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=24\n    pc file directory: D:/a/numpy-release/numpy-release/.openblas\n    version: 0.3.30\nCompilers:\n  c:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.44.35219\n  c++:\n    commands: cl\n    linker: link\n    name: msvc\n    version: 19.44.35219\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.1\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: windows\nPython Information:\n  path: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\build-env-zvl1prp3\\Scripts\\python.exe\n  version: '3.14'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  not found:\n  - AVX512F\n  - AVX512CD\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL"
+  },
+  "resume": false,
+  "status": "completed",
+  "completed_utc": "2026-12-06T14:37:29.806140+00:00",
+  "trial_rows": 30792,
+  "analysis_status": "complete"
+}
