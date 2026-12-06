@@ -49,6 +49,11 @@ The script writes:
 
 - `data/phase2_power_pilot_seed_registry.csv`
 - `data/phase2_power_pilot_trials.csv`
+- `data/phase2_power_pilot_power_by_cell.csv`
 - `data/phase2_power_pilot_power.json`
 
 These are exploratory artifacts and must not be copied into manuscript result tables as confirmatory findings.
+
+## Completed pilot record
+
+The pilot produced 600 method-trial rows across 200 replicate/cell datasets; all 600 runs completed. The paired-log-ratio point-SD power calculation requires up to 1,654 independent profiles per cell to detect a 5% relative difference with 80% power at the conservative per-cell alpha. The position-only/outlier cell has much greater between-profile variability than the other cells. No confirmatory protocol has been frozen or run; the full trial-level results and uncertainty are in the output files above and [`REPORT_PHASE_2_POWER_PILOT.md`](../reports/REPORT_PHASE_2_POWER_PILOT.md).

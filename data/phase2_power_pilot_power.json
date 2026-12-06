@@ -1,0 +1,71 @@
+{
+  "status": "exploratory_power_pilot_only",
+  "pilot_entropy": 20261206,
+  "pilot_replicates_per_cell": 50,
+  "independent_unit": "randomized input-profile replicate",
+  "primary_statistic": "log(input_RMSE_robust / input_RMSE_gaussian)",
+  "minimum_relevant_relative_difference": 0.05,
+  "alpha_family": 0.05,
+  "number_of_primary_cell_contrasts": 4,
+  "conservative_per_cell_alpha": 0.0125,
+  "target_power": 0.8,
+  "power_ready": true,
+  "required_confirmatory_replicates_per_cell": 1654,
+  "blocked_reasons": [],
+  "sensitivity_effects": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "cells": [
+    {
+      "cell": "full_gaussian",
+      "n_complete_pairs": 50,
+      "failed_replicates": "[]",
+      "mean_log_ratio": 0.001653959237517716,
+      "sd_log_ratio": 0.004325351236729916,
+      "sd_ci95_low": 0.003613112994577655,
+      "sd_ci95_high": 0.0053899644702467215,
+      "required_n_2pct": 4,
+      "required_n_5pct": 3,
+      "required_n_10pct": 3
+    },
+    {
+      "cell": "full_outlier",
+      "n_complete_pairs": 50,
+      "failed_replicates": "[]",
+      "mean_log_ratio": -0.025596175277796004,
+      "sd_log_ratio": 0.015629426653547773,
+      "sd_ci95_low": 0.013055791645356724,
+      "sd_ci95_high": 0.019476349952250102,
+      "required_n_2pct": 11,
+      "required_n_5pct": 5,
+      "required_n_10pct": 4
+    },
+    {
+      "cell": "position_gaussian",
+      "n_complete_pairs": 50,
+      "failed_replicates": "[]",
+      "mean_log_ratio": -0.0005707373393338291,
+      "sd_log_ratio": 0.010182780087467615,
+      "sd_ci95_low": 0.008506022526570869,
+      "sd_ci95_high": 0.01268910196557371,
+      "required_n_2pct": 7,
+      "required_n_5pct": 4,
+      "required_n_10pct": 5
+    },
+    {
+      "cell": "position_outlier",
+      "n_complete_pairs": 50,
+      "failed_replicates": "[]",
+      "mean_log_ratio": -0.4822902745218336,
+      "sd_log_ratio": 0.593495556789157,
+      "sd_ci95_low": 0.49576702355395386,
+      "sd_ci95_high": 0.7395746123871602,
+      "required_n_2pct": 10020,
+      "required_n_5pct": 1654,
+      "required_n_10pct": 436
+    }
+  ],
+  "confirmatory_runs_authorized": false
+}
