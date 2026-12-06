@@ -68,25 +68,25 @@ No sample-size re-estimation, interim efficacy look, or optional stopping is all
 
 No filtering, smoothing, rescaling, clipping, or manual editing of generated observations is permitted beyond the existing simulator and estimator code. Use the existing initial state/covariance and input initialization unchanged.
 
-Record one result row for every estimator and every registered unit, including `status`, completed steps, failure step, exception, warning, and all endpoint values when usable. Never silently catch or discard an estimator failure. Do not rerun or replace an algorithmic/numerical failure. If either primary estimator fails for any registered unit in a cell, report all failures and descriptive complete-pair estimates, but mark that cell's confirmatory efficacy result **inconclusive**; no superiority or equivalence claim may rely on successful cases alone. Interrupted infrastructure runs must preserve partial output and be resumed only on the same registry, source revision, configuration, and seeds, with every attempt logged. Any code/configuration change requires a new protocol revision and tag before another confirmatory attempt.
+Record one result row for every estimator and every registered unit, including `status`, completed steps, failure step, exception, warning, and all endpoint values when available. A completed run with a PSD violation, exception, divergence, incomplete steps, missing/nonfinite metric, or unusable primary estimate is treated as a failed run for inference even if a partial numerical trajectory exists. Never silently catch or discard an estimator failure. Do not rerun or replace an algorithmic/numerical failure. If either primary estimator fails for any registered unit in a cell, report all failures and descriptive complete-pair estimates, but mark that cell's confirmatory efficacy result **inconclusive**; no superiority, non-inferiority, or equivalence claim may rely on successful cases alone. Interrupted infrastructure runs must preserve partial output and be resumed only on the same registry, source revision, configuration, and seeds, with every attempt logged. Any code/configuration change requires a new protocol revision and tag before another confirmatory attempt.
 
 ## 8. Statistical analysis
 
 - Independent observations are replicate-level paired log ratios within cell. Do not analyze time points as independent observations.
-- For the four primary contrasts, calculate paired one-sample *t* statistics on `r_i`; report two-sided p-values and Holm-adjusted p-values. Report family-wise Bonferroni 98.75% two-sided confidence intervals and exponentiated ratios. Also report raw means, SDs, medians, quantiles, and all failure counts.
+- For the four primary contrasts, calculate paired one-sample *t* statistics on `r_i`; report two-sided p-values and Holm-adjusted p-values. Report family-wise Bonferroni 98.75% two-sided confidence intervals and exponentiated ratios. Also report raw means, SDs, medians, quantiles, and all failure counts. A contrast blocked by a failed/incomplete registered pair has no inferential p-value; treat its p-value as 1 solely when computing the Holm family adjustment for the remaining valid contrasts, and label that contrast inconclusive.
 - For non-inferiority, test `H0: mean(r) >= log(1.05)` versus `H1: mean(r) < log(1.05)` with one-sided tests and Holm adjustment over four cells; report the corresponding simultaneous upper bounds.
 - For equivalence in the two Gaussian cells, use two one-sided tests with bounds `±log(1.05)`, form a cell-level TOST p-value as the maximum of the two one-sided p-values, and Holm-adjust across the two Gaussian cells. Report the 90% interval and ratio interval.
-- For secondary position/velocity endpoints, analyze paired log RMSE ratios robust/Gaussian and Holm-adjust across the eight predeclared cell-by-endpoint comparisons. If a positive RMSE is not available for either method, mark the paired endpoint missing due to failure and report the failure; do not impute a favorable value.
+- For secondary position/velocity endpoints, analyze paired log RMSE ratios robust/Gaussian, report nominal 95% paired-*t* intervals, and Holm-adjust p-values across the eight predeclared cell-by-endpoint comparisons. If a positive RMSE is not available for either method, mark the paired endpoint missing due to failure and report the failure; do not impute a favorable value. Blocked/incomplete contrasts have no inferential p-value or interval and are assigned p=1 only for adjustment of the original eight-test family.
 - AEKF-AUG is descriptive only. No inferential claim against it is authorized by this protocol.
 - Report effect estimates and intervals irrespective of p-value. Interpret statistical significance together with the 5% margin; do not equate significance with practical importance.
 
 ## 9. Stop rules and decision gates
 
-Before any run, require all of the following: frozen/tagged protocol; clean worktree at the tagged commit; exact registry hash; runner/analysis/config hashes; successful profile/seed registry validation; all relevant unit tests; estimator smoke tests on non-confirmatory data; and successful analysis tests on synthetic dummy data. A failure blocks execution.
+Before any run, require all of the following: frozen/tagged protocol; clean worktree at the tagged commit (on resume, only the four documented run-output paths may be untracked/modified); exact registry hash; runner/analysis/config hashes; successful profile/seed registry validation; all relevant unit tests; estimator smoke tests on non-confirmatory data; and successful analysis tests on synthetic dummy data. A failure blocks execution.
 
 During execution, stop and preserve partial records on an unhandled exception, registry/config/hash mismatch, duplicate or missing key, or systemic estimator failure. Do not change settings or restart with replacement seeds. Complete the planned registry or report an incomplete campaign. A later run requires a documented protocol amendment and new tag.
 
-After the software preflight passes, stop for the user's separate explicit authorization to generate confirmatory observations and run the estimators. Tagging this protocol does not authorize or start the confirmatory campaign.
+After the software preflight passes, stop for the user's separate explicit authorization to generate confirmatory observations and run the estimators. Tagging this protocol does not authorize or start the confirmatory campaign. The execution entry point requires both `--execute-confirmatory` and the explicit environment value `RJSI_CONFIRMATORY_AUTHORIZATION=I_APPROVE_PHASE2_CONFIRMATORY_EXECUTION`; do not set this value or invoke the execution option until the user has given that separate authorization. `--preflight` validates the frozen state without simulating observations or running filters.
 
 ## 10. Environment and provenance
 
@@ -97,9 +97,20 @@ Protocol-development environment observed: Windows 11 (build 22621), 12th Gen In
 The protocol freeze must include:
 
 - this protocol;
+- `repro_code/phase2_confirmatory_config.json`;
 - the registry generator and committed seed registry;
 - the guarded confirmatory runner;
-- the analysis script and tests;
-- a configuration/hash manifest.
+- the analysis script and synthetic-data tests;
+- `repro_code/build_phase2_manifest.py`;
+- the generated `protocols/phase2_confirmatory_manifest.json` containing SHA-256 hashes for the complete frozen input set.
 
-Only an explicitly authorized run may create `data/phase2_confirmatory_trials.csv`, a run manifest, and analysis summaries under `data/phase2_confirmatory/`. The seed registry itself contains no simulated observations or outcomes and is not confirmatory evidence.
+From `repro_code/`, preflight commands are:
+
+```powershell
+python generate_phase2_confirmatory_registry.py --check
+python build_phase2_manifest.py --check
+python -m unittest -v test_phase2_confirmatory_registry test_phase2_confirmatory_analysis test_phase2_manifest test_phase2_power_pilot test_robust_innovation test_cholupdate
+python run_phase2_confirmatory.py --preflight
+```
+
+Only an explicitly authorized run may create `data/phase2_confirmatory_trials.csv`, `data/phase2_confirmatory/events.jsonl`, a run manifest, and analysis summaries under `data/phase2_confirmatory/`. The seed registry itself contains planned profiles/seeds but no simulated observations or outcomes, and is not confirmatory evidence.

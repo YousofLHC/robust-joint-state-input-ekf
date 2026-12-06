@@ -1,0 +1,66 @@
+{
+  "protocol_version": "1.0",
+  "protocol_tag": "phase2-confirmatory-v1.0",
+  "seed_entropy": 20261207,
+  "replicates_per_cell": 2566,
+  "alpha_family": 0.05,
+  "primary_contrasts": 4,
+  "secondary_contrasts": 8,
+  "target_power": 0.8,
+  "planning_effect_ratio": 1.05,
+  "planning_sd": 0.7395746123871602,
+  "simulation_steps": 1000,
+  "cells": [
+    {
+      "name": "full_gaussian",
+      "pos_only": false,
+      "contaminated": false
+    },
+    {
+      "name": "full_outlier",
+      "pos_only": false,
+      "contaminated": true
+    },
+    {
+      "name": "position_gaussian",
+      "pos_only": true,
+      "contaminated": false
+    },
+    {
+      "name": "position_outlier",
+      "pos_only": true,
+      "contaminated": true
+    }
+  ],
+  "estimators": {
+    "robust": {
+      "name": "RJSI-EKF-robust",
+      "class": "RJSIEKF",
+      "Qd": 0.005,
+      "beta": 0.3,
+      "robust": true,
+      "gamma": 2.5,
+      "robust_mode": "componentwise"
+    },
+    "gaussian": {
+      "name": "RJSI-EKF-Gaussian",
+      "class": "RJSIEKF",
+      "Qd": 0.005,
+      "beta": 0.3,
+      "robust": false,
+      "gamma": 2.5,
+      "robust_mode": "componentwise"
+    },
+    "descriptive": {
+      "name": "AEKF-AUG",
+      "class": "AEKFAug",
+      "Qd": 0.005
+    }
+  },
+  "outlier_probability": 0.05,
+  "outlier_sigma_multiplier": 8.0,
+  "primary_endpoint": "input_rmse",
+  "primary_metric_alignment": "dhat[k+1] versus d_phys[k]",
+  "equivalence_ratio_margin": 1.05,
+  "noninferiority_ratio_margin": 1.05
+}

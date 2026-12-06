@@ -1,0 +1,24 @@
+{
+  "protocol_tag": "phase2-confirmatory-v1.0",
+  "protocol_version": "1.0",
+  "registry_row_count": 10264,
+  "replicates_per_cell": 2566,
+  "seed_entropy": 20261207,
+  "sha256": {
+    "data/phase2_confirmatory_seed_registry.csv": "b96be70c10ec90059debbe9c01b2791056a4048c4bfbe287f590dcc9e84f2585",
+    "protocols/phase2_confirmatory_protocol.md": "17c3e86b955aec09ca5aa5c3230ceb32dc52d2566d7f338f74359b6b4465817c",
+    "repro_code/analyze_phase2_confirmatory.py": "c15ca407aa78152b4e1dc817f1fc0aa8718a697abc9e99033139eb52ccdcb77d",
+    "repro_code/build_phase2_manifest.py": "59383c8709b68eced06b5bbfbec61e26de79f33e15f1fd5b16c8fa59d1e8a52e",
+    "repro_code/core.py": "545f923e1835fb889173f030bcf39a24bf34b8fd3f646b3dcdda2a38e884a320",
+    "repro_code/generate_phase2_confirmatory_registry.py": "a3d09cd012bc6b4bc8a960dbf42d5d6ec259daaa7fd3c56891785689980f6047",
+    "repro_code/phase2_confirmatory_config.json": "544ba166e724de43b0c0800aa04c99cdcd089f5f3722eea216fec0b10dc51d2b",
+    "repro_code/run_phase2_confirmatory.py": "dd948b9383f6a3dc592b6d8663e6c872f34a9a067b0eaa9b8e4001582fb96447",
+    "repro_code/run_phase2_power_pilot.py": "05cc6564b295d0224e2c50a30457e055a8d12bcaac739d8ae07f2572b0b7fdb5",
+    "repro_code/test_cholupdate.py": "f2a85b9c8336b1d6845cfdb0bacf91be3ccb509884198a841a84b7d4b1364e3f",
+    "repro_code/test_phase2_confirmatory_analysis.py": "f6b543542da1cbe1c148831c5c47a2a1cd1a02976ecbbf19124d9c94dfdfd025",
+    "repro_code/test_phase2_confirmatory_registry.py": "511308c2d40367083e4747815893afb33d8bf9cf398b8175f823e7e6985d06bd",
+    "repro_code/test_phase2_manifest.py": "b35b7383c5d0666eb5aa5722e1292b028bf30419d30246ee76f3574a0edbe5be",
+    "repro_code/test_phase2_power_pilot.py": "6ff3acf855ee81dba3ad126419dafee9fa5dbd4923fac1c95bec7c74cc9c59ad",
+    "repro_code/test_robust_innovation.py": "1558d0625587bb20d9a704fedeb3fca3f749992b090b4104a4868253f36f9935"
+  }
+}
