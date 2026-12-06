@@ -91,13 +91,19 @@ class RobustInnovationTests(unittest.TestCase):
 
     def test_invalid_adaptive_beta_parameters_are_rejected(self):
         with self.assertRaises(ValueError):
-            RJSIEKF(beta=0.5, beta_max=0.4)
+            RJSIEKF(beta=0.5, beta_max=0.4, adaptive_beta=True)
         with self.assertRaises(ValueError):
             RJSIEKF(cusum_reference=-0.1)
         with self.assertRaises(ValueError):
             RJSIEKF(cusum_threshold=0.0)
         with self.assertRaises(ValueError):
             RJSIEKF(adaptive_hold_steps=0)
+
+    def test_fixed_beta_one_is_not_limited_by_unused_adaptive_ceiling(self):
+        fixed = RJSIEKF(beta=1.0, beta_max=0.7)
+        self.assertEqual(fixed.beta, 1.0)
+        with self.assertRaises(ValueError):
+            RJSIEKF(beta=1.0, beta_max=0.7, adaptive_beta=True)
 
 
 if __name__ == "__main__":

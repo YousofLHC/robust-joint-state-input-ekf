@@ -15,9 +15,11 @@ from core import (
     build_new_scenarios,
     build_scenarios,
     detection_delays,
+    expected_step_changes,
     input_rmse,
     make_filter,
     position_rmse,
+    run_filter_with_status,
     simulate_plant,
 )
 from scenarios3 import BATTERY3_ORDER, build_battery3
@@ -69,24 +71,42 @@ def run_beta_delay():
             data = simulate_plant(d_arr, seed=seed, channel=channel)
             for beta in BETA_GRID:
                 filt = RJSIEKF(Qd=QD, beta=beta, robust=True)
-                result = filt.run(data)
-                delays = detection_delays(data["d_phys"], result["dhat"])
-                rows.append({
+                result, diagnostics = run_filter_with_status(filt, data)
+                usable = diagnostics["usable"]
+                delays = (
+                    detection_delays(
+                        d_arr, result["dhat"], reference=data["d_phys"]
+                    )
+                    if usable else []
+                )
+                row = {
                     "scenario": scenario,
                     "trial": trial,
                     "beta": beta,
-                    "input_rmse": input_rmse(data["d_phys"], result["dhat"]),
+                    "input_rmse": (
+                        input_rmse(data["d_phys"], result["dhat"])
+                        if usable else np.nan
+                    ),
                     "trial_median_delay_s": (
                         float(np.median(delays)) if delays else np.nan
                     ),
                     "n_input_changes_detected": len(delays),
-                })
+                    "n_input_changes_expected": expected_step_changes(d_arr),
+                    "input_change_detection_rate": (
+                        len(delays) / expected_step_changes(d_arr)
+                        if expected_step_changes(d_arr) else np.nan
+                    ),
+                }
+                row.update(diagnostics)
+                rows.append(row)
 
     trials_path = os.path.join(RESULTS, "beta_delay_trials.csv")
     write_rows(trials_path, rows)
     frame = pd.DataFrame(rows)
     summary = frame.groupby(["scenario", "beta"], sort=True).agg(
-        n_trials=("trial", "nunique"),
+        n_trials=("input_rmse", "count"),
+        n_trial_records=("trial", "nunique"),
+        failed_trials=("usable", lambda x: int((~x.astype(bool)).sum())),
         median_input_rmse=("input_rmse", "median"),
         rmse_q25=("input_rmse", lambda x: x.quantile(0.25)),
         rmse_q75=("input_rmse", lambda x: x.quantile(0.75)),
@@ -94,6 +114,7 @@ def run_beta_delay():
         delay_q25_s=("trial_median_delay_s", lambda x: x.quantile(0.25)),
         delay_q75_s=("trial_median_delay_s", lambda x: x.quantile(0.75)),
         median_detected_changes=("n_input_changes_detected", "median"),
+        median_detection_rate=("input_change_detection_rate", "median"),
     ).reset_index()
     summary.to_csv(
         os.path.join(RESULTS, "beta_delay_summary.csv"), index=False,
@@ -136,26 +157,40 @@ def run_pd_prediction_ablation():
                     pos_only=pos_only, Qd=QD, beta=0.3, robust=True,
                     pd_in_pred=pd_in_pred,
                 )
-                result = filt.run(data)
-                rows.append({
+                result, diagnostics = run_filter_with_status(filt, data)
+                usable = diagnostics["usable"]
+                row = {
                     "scenario": scenario,
                     "trial": trial,
                     "method": method,
-                    "pos_rmse": position_rmse(data["x_hist"], result["xhat"]),
-                    "in_rmse": input_rmse(data["d_phys"], result["dhat"]),
+                    "pos_rmse": (
+                        position_rmse(data["x_hist"], result["xhat"])
+                        if usable else np.nan
+                    ),
+                    "in_rmse": (
+                        input_rmse(data["d_phys"], result["dhat"])
+                        if usable else np.nan
+                    ),
                     "psd_fail": result["npsd_fail"],
-                })
+                }
+                row.update(diagnostics)
+                rows.append(row)
 
             huber = make_filter("Huber-EKF", pos_only=pos_only)
-            huber_result = huber.run(data)
-            rows.append({
+            huber_result, diagnostics = run_filter_with_status(huber, data)
+            row = {
                 "scenario": scenario,
                 "trial": trial,
                 "method": "Huber-EKF",
-                "pos_rmse": position_rmse(data["x_hist"], huber_result["xhat"]),
+                "pos_rmse": (
+                    position_rmse(data["x_hist"], huber_result["xhat"])
+                    if diagnostics["usable"] else np.nan
+                ),
                 "in_rmse": np.nan,
                 "psd_fail": huber_result["npsd_fail"],
-            })
+            }
+            row.update(diagnostics)
+            rows.append(row)
 
     trials_path = os.path.join(RESULTS, "pd_prediction_ablation_trials.csv")
     write_rows(trials_path, rows)
@@ -167,7 +202,11 @@ def run_pd_prediction_ablation():
         off = group[group.method == "RJSI-EKF-PdOff"].set_index("trial")
         huber = group[group.method == "Huber-EKF"].set_index("trial")
         for metric in ("pos_rmse", "in_rmse"):
-            off_values, on_values = off[metric], on[metric]
+            pairs = off[[metric]].join(
+                on[[metric]], lsuffix="_off", rsuffix="_on"
+            ).dropna()
+            off_values = pairs[f"{metric}_off"]
+            on_values = pairs[f"{metric}_on"]
             mean_diff, ci_lo, ci_hi, p_value = _paired_summary(
                 off_values, on_values
             )
@@ -181,7 +220,7 @@ def run_pd_prediction_ablation():
             summary_rows.append({
                 "scenario": scenario,
                 "metric": metric,
-                "n_trials": int(on.index.nunique()),
+                "n_trials": len(pairs),
                 "pd_on_mean": float(on_values.mean()),
                 "pd_off_mean": float(off_values.mean()),
                 "off_minus_on_mean": mean_diff,

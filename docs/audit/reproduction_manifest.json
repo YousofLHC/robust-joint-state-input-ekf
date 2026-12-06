@@ -1,0 +1,112 @@
+{
+  "manifest_version": 1,
+  "execution_date": "2026-12-06",
+  "scope": "Phase 0 audit only; no release-candidate edits, full corrected campaign, Phase 1 search, or remote push",
+  "repository": {
+    "branch": "audit/phase-0-20261206",
+    "baseline_commit": "862c6770fbff72d8b1c5752252af8a43cd8462f4",
+    "remote_present": true,
+    "baseline_tag": "v0-baseline-audit",
+    "tag_created": true,
+    "tag_target_commit": "862c6770fbff72d8b1c5752252af8a43cd8462f4"
+  },
+  "changed_files": [
+    "repro_code/core.py",
+    "repro_code/real_data/run_urbannav_real_validation.py",
+    "repro_code/run_adaptive_beta_study.py",
+    "repro_code/run_aux.py",
+    "repro_code/run_battery3.py",
+    "repro_code/run_main.py",
+    "repro_code/run_new.py",
+    "repro_code/run_radial_robust_study.py",
+    "repro_code/run_targeted_studies.py",
+    "repro_code/test_cholupdate.py",
+    "repro_code/test_robust_innovation.py",
+    "repro_code/test_time_alignment.py",
+    "repro_code/real_data/audit_urbannav_outage.py",
+    "docs/audit/baseline_implementation_audit.csv",
+    "docs/audit/configuration_matrix.csv",
+    "docs/audit/equation_code_map.csv",
+    "docs/audit/known_discrepancies.md",
+    "docs/audit/phase0_validation_log.md",
+    "docs/audit/reproduction_manifest.json",
+    "docs/audit/source_inventory.csv",
+    "docs/audit/urbannav_outage_diagnosis.md",
+    "reports/REPORT_PHASE_0.md"
+  ],
+  "environment": {
+    "os": "Windows 11 10.0.22621",
+    "python": "3.14.6",
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.0",
+    "cpu": "12th Gen Intel Core i5-1235U; 10 cores; 12 logical processors",
+    "blas": "SciPy OpenBLAS 0.3.30; 12 threads",
+    "peak_memory_measured": false
+  },
+  "archived_input": {
+    "path": "data/all_trials_with_b3.csv",
+    "bytes": 1889142,
+    "sha256": "12cfe04cc96324dd65fd9d75f7a676b0e6d50af531506b9b4ae6a423730bf3fc",
+    "rows": 15300,
+    "note": "Historical method/trial aggregate; contains no explicit status/completed/failure columns."
+  },
+  "audited_source_hashes_sha256": {
+    "repro_code/core.py": "545f923e1835fb889173f030bcf39a24bf34b8fd3f646b3dcdda2a38e884a320",
+    "repro_code/run_main.py": "75dd97cbd61aa04fc5c2f105b1dfdfa07c629a664101548739b5f5242eb9c88f",
+    "repro_code/run_new.py": "868b8592d607a194d8185811b1aeafb75ac38b8ba92e9515f960ba8eb92e9730",
+    "repro_code/run_battery3.py": "2ace03f339af6ba532dc5d4af141f3e5428f94d41e44bbcfc9e7580ddb3de784",
+    "repro_code/scenarios3.py": "fc5a366cc0388fb28f81fe738535ddf5df7e25e6cf8568117802e249147a1d20",
+    "Supplement/scripts/verify_theory_script.py": "6f98fa2847914edaec1a8f65af3950e33ceba9bc6217f187a50261cc3cd8726c",
+    "Supplement/scripts/lag_exact_check.py": "4368d25e4cf0256849f77872973a96765dd91bb4e83923a5309f4a9cbea38e6b"
+  },
+  "validation": [
+    {
+      "command": "python -m compileall -q repro_code",
+      "result": "passed"
+    },
+    {
+      "command": "python -m unittest -v test_time_alignment test_robust_innovation test_cholupdate",
+      "result": "18 passed"
+    },
+    {
+      "command": "python run_main.py 0 1",
+      "result": "270 rows; 270 completed",
+      "output": "repro_code/results/main_trials_0_1.csv",
+      "sha256": "04609ff6e6925b15dc1ecf0ec194a73d1b4096931ff28304f0ecce16f46a7547"
+    },
+    {
+      "command": "python run_new.py 0 1",
+      "result": "270 rows; 270 completed",
+      "output": "repro_code/results/new_trials_0_1.csv",
+      "sha256": "3ab307f3628d018904a97828b2e014f364328a324c442c7395af64b0b20717ea"
+    },
+    {
+      "command": "python run_battery3.py 0 1",
+      "result": "270 rows; 270 completed",
+      "output": "repro_code/results/battery3_trials_0_1.csv",
+      "sha256": "c99f0a6764678e4349c8cbac3c63a3f6bd45886366dcbc8db939a94fbb284673"
+    },
+    {
+      "command": "corrected targeted beta-delay study",
+      "result": "420 rows; 420 completed; at beta=0.3, Step median delay 2.45 s; Abrupt 2.70 s",
+      "output": "repro_code/results/beta_delay_trials.csv",
+      "sha256": "a9ccd4262080cb7f70ba4b8ccf5c34455d15d7161d2f292cf32fd3ec201e771c"
+    },
+    {
+      "command": "Supplement/scripts/verify_theory_script.py",
+      "result": "21/21 numerical checks passed; does not establish proofs"
+    },
+    {
+      "command": "Supplement/scripts/lag_exact_check.py",
+      "result": "exact lag -3.7254 s; empirical -3.7032 s; 0.6% relative error"
+    }
+  ],
+  "unavailable_or_unverified": [
+    "No raw UrbanNav data or source-data checksum is included in this clone.",
+    "No complete corrected campaign was run.",
+    "No full proof reconstruction or citation metadata/source-text audit was completed.",
+    "Runtime and peak memory were not measured."
+  ]
+}

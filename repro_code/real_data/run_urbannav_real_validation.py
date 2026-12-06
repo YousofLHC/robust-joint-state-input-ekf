@@ -432,7 +432,8 @@ def filter_track(
     input_decay_tau_s: float | None = None,
     known_acceleration: np.ndarray | None = None,
     acceleration_variance: float = 0.0,
-) -> dict[str, np.ndarray | float | int]:
+    diagnostic_indices: set[int] | None = None,
+) -> dict[str, Any]:
     if input_decay_tau_s is not None and input_decay_tau_s <= 0.0:
         raise ValueError("input_decay_tau_s must be positive when provided")
     if known_acceleration is not None and estimate_input:
@@ -468,6 +469,7 @@ def filter_track(
 
     state_hist = np.full((len(rows), 4), np.nan)
     input_hist = np.full(len(rows), np.nan)
+    diagnostic_rows: list[dict[str, Any]] = []
     min_eig = math.inf
     psd_failures = 0
     state_hist[0] = x
@@ -609,13 +611,95 @@ def filter_track(
             psd_failures += 1
         state_hist[k] = x
         input_hist[k] = input_mean
+        if diagnostic_indices is not None and k in diagnostic_indices:
+            gt_acceleration = (
+                (float(row["gt_speed"]) - float(rows[k - 1]["gt_speed"])) / dt_s
+            )
+            input_gain = (
+                gain[4].copy() if estimate_input else np.zeros(len(innovation))
+            )
+            effective_input_gain = input_gain * beta
+            covariance_eigenvalues = np.linalg.eigvalsh(p)
+            diagnostic_rows.append(
+                {
+                    "index": k,
+                    "time": int(row["time"]),
+                    "gnss_available": obs is not None,
+                    "measurement_channels": list(h_indices),
+                    "input_mean_prior": float(
+                        z_pred[4] if estimate_input else input_mean
+                    ),
+                    "input_mean_post": float(input_mean),
+                    "input_reference_from_gt_speed": gt_acceleration,
+                    "input_mean_prior_variance": float(
+                        p_pred[4, 4] if estimate_input else np.nan
+                    ),
+                    "input_mean_post_variance": float(
+                        p[4, 4] if estimate_input else np.nan
+                    ),
+                    "state_covariance_prior": (
+                        p_pred[:4, :4].copy() if estimate_input else p_pred.copy()
+                    ),
+                    "state_covariance_post": p[:4, :4].copy(),
+                    "state_input_cross_prior": (
+                        p_pred[:4, 4].copy() if estimate_input else np.full(4, np.nan)
+                    ),
+                    "state_input_cross_post": (
+                        p[:4, 4].copy() if estimate_input else np.full(4, np.nan)
+                    ),
+                    "state_prior": x_pred.copy(),
+                    "state_post": x.copy(),
+                    "state_reference": np.array(
+                        [
+                            row["gt_east"],
+                            row["gt_north"],
+                            math.radians(float(row["gt_heading_deg"])),
+                            row["gt_speed"],
+                        ],
+                        dtype=float,
+                    ),
+                    "state_prediction_error": x_pred - np.array(
+                        [
+                            row["gt_east"],
+                            row["gt_north"],
+                            math.radians(float(row["gt_heading_deg"])),
+                            row["gt_speed"],
+                        ],
+                        dtype=float,
+                    ),
+                    "innovation": innovation.copy(),
+                    "innovation_covariance": s.copy(),
+                    "measurement_matrix": h.copy(),
+                    "state_gain": gain[:4].copy(),
+                    "input_gain": input_gain,
+                    "effective_input_gain": effective_input_gain,
+                    "robust_weights": np.diag(d_matrix).copy(),
+                    "beta": float(beta if estimate_input else 0.0),
+                    "input_process_noise_per_second": float(
+                        input_noise_per_second if estimate_input else 0.0
+                    ),
+                    "robust_threshold": float(gamma),
+                    "condition_number": float(np.linalg.cond(s)),
+                    "covariance_min_eigenvalue": float(covariance_eigenvalues[0]),
+                    "covariance_max_eigenvalue": float(covariance_eigenvalues[-1]),
+                    "position_error_m": float(
+                        np.hypot(
+                            x[0] - float(row["gt_east"]),
+                            x[1] - float(row["gt_north"]),
+                        )
+                    ),
+                }
+            )
 
-    return {
+    result = {
         "state": state_hist,
         "input": input_hist,
         "min_eigenvalue": min_eig,
         "psd_failures": psd_failures,
     }
+    if diagnostic_indices is not None:
+        result["diagnostics"] = diagnostic_rows
+    return result
 
 
 def position_metrics(

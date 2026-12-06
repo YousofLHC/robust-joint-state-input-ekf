@@ -13,6 +13,7 @@ from core import (
     RJSIEKF,
     input_rmse,
     position_rmse,
+    run_filter_with_status,
     simulate_plant,
 )
 from scenarios3 import build_battery3
@@ -79,7 +80,7 @@ def _run_filter(name: str, data: dict, gamma: float = 2.5) -> dict:
         filt = HuberEKF(pos_only=channel, gamma=2.5)
     else:
         raise ValueError(f"Unknown filter: {name}")
-    return filt.run(data)
+    return run_filter_with_status(filt, data)
 
 
 def _trial(
@@ -94,26 +95,30 @@ def _trial(
     data = simulate_plant(scenario["d"], seed, scenario["channel"])
     result_rows = []
     for name in filters:
-        result = _run_filter(name, data, gamma)
+        result, diagnostics = _run_filter(name, data, gamma)
+        usable = diagnostics["usable"]
         row = {
             "scenario": scenario["name"],
             "trial": trial,
             "seed": seed,
             "filter": name,
             "gamma": gamma if name == "RJSI-EKF radial" else "",
-            "position_rmse": position_rmse(data["x_hist"], result["xhat"]),
+            "position_rmse": (
+                position_rmse(data["x_hist"], result["xhat"])
+                if usable else np.nan
+            ),
             "velocity_rmse": float(
                 np.sqrt(np.mean((data["x_hist"][1:, 3] - result["xhat"][1:, 3]) ** 2))
-            ),
+            ) if usable else np.nan,
             "input_rmse": (
                 input_rmse(data["d_phys"], result["dhat"])
-                if result["dhat"] is not None
-                else ""
+                if usable and result["dhat"] is not None else np.nan
             ),
             "psd_failures": result["npsd_fail"],
         }
+        row.update(diagnostics)
         windows = scenario.get("out_windows")
-        if windows:
+        if windows and usable:
             mask = np.zeros(len(data["d_phys"]), dtype=bool)
             for start, stop in windows:
                 indices = np.arange(len(mask))
@@ -124,7 +129,7 @@ def _trial(
                 np.sqrt(np.mean(np.sum(position_error[mask] ** 2, axis=1)))
             )
         else:
-            row["outage_window_rmse"] = ""
+            row["outage_window_rmse"] = np.nan
         result_rows.append(row)
     return result_rows
 
@@ -136,6 +141,7 @@ def _mean_by_scenario(rows: list[dict], filter_name: str) -> dict[str, float]:
             row["position_rmse"]
             for row in rows
             if row["scenario"] == scenario_name and row["filter"] == filter_name
+            and row["usable"]
         ]
         result[scenario_name] = float(np.mean(values))
     return result
@@ -149,6 +155,7 @@ def main() -> None:
     ]
 
     tuning_rows: list[dict] = []
+    tuning_trial_rows: list[dict] = []
     for gamma in GAMMA_GRID:
         candidate_rows = []
         for scenario_index, scenario in enumerate(scenarios):
@@ -163,15 +170,33 @@ def main() -> None:
                         gamma,
                     )
                 )
+        tuning_trial_rows.extend(candidate_rows)
         per_scenario = _mean_by_scenario(candidate_rows, "RJSI-EKF radial")
+        candidate_complete = all(row["usable"] for row in candidate_rows)
         tuning_rows.append(
             {
                 "gamma": gamma,
-                "macro_mean_scenario_rmse": float(np.mean(list(per_scenario.values()))),
+                "macro_mean_scenario_rmse": (
+                    float(np.mean(list(per_scenario.values())))
+                    if candidate_complete else np.inf
+                ),
+                "trial_records": len(candidate_rows),
+                "failed_trials": sum(not row["usable"] for row in candidate_rows),
                 **{f"{name}_rmse": score for name, score in per_scenario.items()},
             }
         )
     selected = min(tuning_rows, key=lambda row: row["macro_mean_scenario_rmse"])
+    if not np.isfinite(selected["macro_mean_scenario_rmse"]):
+        OUT.mkdir(parents=True, exist_ok=True)
+        for filename, rows in (
+            ("tuning.csv", tuning_rows),
+            ("tuning_trials.csv", tuning_trial_rows),
+        ):
+            with (OUT / filename).open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        raise RuntimeError("Every radial-robust tuning configuration had failed trials")
     selected_gamma = float(selected["gamma"])
 
     test_rows: list[dict] = []
@@ -197,6 +222,10 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=list(tuning_rows[0]))
         writer.writeheader()
         writer.writerows(tuning_rows)
+    with (OUT / "tuning_trials.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(tuning_trial_rows[0]))
+        writer.writeheader()
+        writer.writerows(tuning_trial_rows)
     with (OUT / "test_trials.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(test_rows[0]))
         writer.writeheader()
@@ -213,24 +242,28 @@ def main() -> None:
             for name in ("RJSI-EKF componentwise", "RJSI-EKF radial", "Huber-EKF")
         }
         for name, method_rows in methods.items():
+            valid_rows = [row for row in method_rows if row["usable"]]
             summary_rows.append(
                 {
                     "scenario": scenario_name,
                     "filter": name,
                     "gamma": selected_gamma if name == "RJSI-EKF radial" else "",
-                    "trials": len(method_rows),
+                    "trials": len(valid_rows),
+                    "trial_records": len(method_rows),
+                    "failed_trials": len(method_rows) - len(valid_rows),
                     "position_rmse_mean": float(
-                        np.mean([row["position_rmse"] for row in method_rows])
-                    ),
+                        np.mean([row["position_rmse"] for row in valid_rows])
+                    ) if valid_rows else np.nan,
                     "position_rmse_sd": float(
-                        np.std([row["position_rmse"] for row in method_rows], ddof=1)
-                    ),
+                        np.std([row["position_rmse"] for row in valid_rows], ddof=1)
+                    ) if len(valid_rows) > 1 else np.nan,
                     "velocity_rmse_mean": float(
-                        np.mean([row["velocity_rmse"] for row in method_rows])
-                    ),
+                        np.mean([row["velocity_rmse"] for row in valid_rows])
+                    ) if valid_rows else np.nan,
                     "input_rmse_mean": (
-                        float(np.mean([row["input_rmse"] for row in method_rows]))
+                        float(np.mean([row["input_rmse"] for row in valid_rows]))
                         if name != "Huber-EKF"
+                        and valid_rows
                         else ""
                     ),
                     "outage_window_rmse_mean": (
@@ -238,11 +271,13 @@ def main() -> None:
                             np.mean(
                                 [
                                     row["outage_window_rmse"]
-                                    for row in method_rows
+                                    for row in valid_rows
+                                    if np.isfinite(row["outage_window_rmse"])
                                 ]
                             )
                         )
                         if scenario_name == "Outage-L4"
+                        and any(np.isfinite(row["outage_window_rmse"]) for row in valid_rows)
                         else ""
                     ),
                     "psd_failures": sum(

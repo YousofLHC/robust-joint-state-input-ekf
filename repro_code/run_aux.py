@@ -8,7 +8,8 @@ import csv
 import sys
 import multiprocessing as mp
 from core import (simulate_plant, position_rmse, velocity_rmse, input_rmse,
-                  build_scenarios, build_new_scenarios, RJSIEKF)
+                  build_scenarios, build_new_scenarios, RJSIEKF,
+                  run_filter_with_status)
 
 BASE_SEED = 20260719
 QD, BETA = 0.005, 0.3
@@ -42,16 +43,21 @@ def run_abl_trial(args):
     data = simulate_plant(d_arr, seed=seed, channel=channel, contamination=contam)
     fl = RJSIEKF(pos_only=channel.get("pos_only", False), Qd=QD, beta=be,
                   robust=rb, use_cross=uc, pd_in_pred=True, use_input=ui)
-    res = fl.run(data)
+    res, diagnostics = run_filter_with_status(fl, data)
     row = {"scenario": sname, "cond": cond, "contam": contam is not None,
            "variant": variant, "trial": trial,
            "use_input": int(ui), "use_cross": int(uc), "robust": int(rb),
-           "beta": be,
-           "pos_rmse": position_rmse(data["x_hist"], res["xhat"]),
-           "vel_rmse": velocity_rmse(data["x_hist"], res["xhat"]),
+           "beta": be, "pos_rmse": float("nan"), "vel_rmse": float("nan"),
            "psd_fail": res["npsd_fail"]}
+    row.update(diagnostics)
+    if diagnostics["usable"]:
+        row["pos_rmse"] = position_rmse(data["x_hist"], res["xhat"])
+        row["vel_rmse"] = velocity_rmse(data["x_hist"], res["xhat"])
     if fl.estimates_input:
-        row["in_rmse"] = input_rmse(data["d_phys"], res["dhat"])
+        row["in_rmse"] = (
+            input_rmse(data["d_phys"], res["dhat"])
+            if diagnostics["usable"] else float("nan")
+        )
     return [row]
 
 
@@ -82,17 +88,22 @@ def run_sens_trial(args):
         old = core.EPS
         core.EPS = p1
         try:
-            res = fl.run(data)
+            res, diagnostics = run_filter_with_status(fl, data)
         finally:
             core.EPS = old
     else:
-        res = fl.run(data)
+        res, diagnostics = run_filter_with_status(fl, data)
     row = {"param": which, "scenario": sname, "value1": p1, "value2": p2,
-           "trial": trial,
-           "pos_rmse": position_rmse(data["x_hist"], res["xhat"]),
+           "trial": trial, "pos_rmse": float("nan"),
            "psd_fail": res["npsd_fail"]}
+    row.update(diagnostics)
+    if diagnostics["usable"]:
+        row["pos_rmse"] = position_rmse(data["x_hist"], res["xhat"])
     if fl.estimates_input:
-        row["in_rmse"] = input_rmse(data["d_eff"], res["dhat"])
+        row["in_rmse"] = (
+            input_rmse(data["d_eff"], res["dhat"])
+            if diagnostics["usable"] else float("nan")
+        )
     return [row]
 
 
@@ -123,8 +134,12 @@ if __name__ == "__main__":
                     jobs.append((cond, v, j))
         run_all(jobs, run_abl_trial, "ablation_trials.csv",
                 ["scenario", "cond", "contam", "variant", "trial", "use_input",
-                 "use_cross", "robust", "beta", "pos_rmse", "vel_rmse",
-                 "in_rmse", "psd_fail"])
+                 "use_cross", "robust", "beta", "status", "completed",
+                 "diverged", "failure_step", "exception_type",
+                 "exception_message", "nonfinite_state", "nonfinite_input",
+                 "chol_failure", "psd_violation", "condition_warning",
+                 "warning_log", "max_condition_number", "completed_steps",
+                 "usable", "pos_rmse", "vel_rmse", "in_rmse", "psd_fail"])
 
     if what in ("all", "sens"):
         jobs = []
@@ -143,4 +158,9 @@ if __name__ == "__main__":
                     jobs.append(("eps", s, ep, None, j))
         run_all(jobs, run_sens_trial, "sens_trials.csv",
                 ["param", "scenario", "value1", "value2", "trial",
-                 "pos_rmse", "in_rmse", "psd_fail"])
+                 "status", "completed", "diverged", "failure_step",
+                 "exception_type", "exception_message", "nonfinite_state",
+                 "nonfinite_input", "chol_failure", "psd_violation",
+                 "condition_warning", "warning_log", "max_condition_number",
+                 "completed_steps", "usable", "pos_rmse", "in_rmse",
+                 "psd_fail"])

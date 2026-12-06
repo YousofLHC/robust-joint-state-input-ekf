@@ -14,6 +14,7 @@ from core import (
     RJSIEKF,
     input_rmse,
     position_rmse,
+    run_filter_with_status,
     simulate_plant,
 )
 from scenarios3 import build_battery3
@@ -82,7 +83,7 @@ def _run_filter(
         filt = HuberEKF(pos_only=pos_only)
     else:
         raise ValueError(f"Unknown filter: {name}")
-    return filt.run(data)
+    return run_filter_with_status(filt, data)
 
 
 def _trial(
@@ -98,7 +99,8 @@ def _trial(
     data = simulate_plant(scenario["d"], seed, scenario["channel"])
     rows = []
     for name in filters:
-        result = _run_filter(name, data, threshold, hold_steps)
+        result, diagnostics = _run_filter(name, data, threshold, hold_steps)
+        usable = diagnostics["usable"]
         row = {
             "scenario": scenario["name"],
             "trial": trial,
@@ -106,36 +108,39 @@ def _trial(
             "filter": name,
             "threshold": threshold if name == "RJSI-EKF adaptive-beta" else "",
             "hold_steps": hold_steps if name == "RJSI-EKF adaptive-beta" else "",
-            "position_rmse": position_rmse(data["x_hist"], result["xhat"]),
+            "position_rmse": (
+                position_rmse(data["x_hist"], result["xhat"])
+                if usable else np.nan
+            ),
             "velocity_rmse": float(
                 np.sqrt(
                     np.mean(
                         (data["x_hist"][1:, 3] - result["xhat"][1:, 3]) ** 2
                     )
                 )
-            ),
+            ) if usable else np.nan,
             "input_rmse": (
                 input_rmse(data["d_phys"], result["dhat"])
-                if result["dhat"] is not None
-                else ""
+                if usable and result["dhat"] is not None else np.nan
             ),
             "adaptive_fraction": (
                 float(np.mean(result["beta"][1:] > BETA))
-                if name == "RJSI-EKF adaptive-beta"
-                else ""
+                if usable and name == "RJSI-EKF adaptive-beta" else np.nan
             ),
             "first_adaptation_s": (
                 float(
                     (np.flatnonzero(result["beta"][1:] > BETA)[0] + 1) * DT
                 )
                 if name == "RJSI-EKF adaptive-beta"
+                and usable
                 and np.any(result["beta"][1:] > BETA)
-                else ""
+                else np.nan
             ),
             "psd_failures": result["npsd_fail"],
         }
+        row.update(diagnostics)
         windows = scenario.get("out_windows")
-        if windows:
+        if windows and usable:
             mask = np.zeros(len(data["d_phys"]), dtype=bool)
             state_times = (np.arange(len(mask)) + 1) * DT
             for start, stop in windows:
@@ -145,7 +150,7 @@ def _trial(
                 np.sqrt(np.mean(np.sum(position_error[mask] ** 2, axis=1)))
             )
         else:
-            row["outage_window_rmse"] = ""
+            row["outage_window_rmse"] = np.nan
         rows.append(row)
     return rows
 
@@ -159,6 +164,7 @@ def _scenario_means(rows: list[dict], filter_name: str) -> dict[str, float]:
                     for row in rows
                     if row["scenario"] == scenario_name
                     and row["filter"] == filter_name
+                    and row["usable"]
                 ]
             )
         )
@@ -174,6 +180,7 @@ def main() -> None:
     ]
 
     tuning_rows = []
+    tuning_trial_rows = []
     for threshold in THRESHOLD_GRID:
         for hold_steps in HOLD_STEPS_GRID:
             candidate_rows = []
@@ -190,16 +197,21 @@ def main() -> None:
                             hold_steps,
                         )
                     )
+            tuning_trial_rows.extend(candidate_rows)
             scenario_scores = _scenario_means(
                 candidate_rows, "RJSI-EKF adaptive-beta"
             )
+            candidate_complete = all(row["usable"] for row in candidate_rows)
             tuning_rows.append(
                 {
                     "cusum_threshold": threshold,
                     "hold_steps": hold_steps,
-                    "macro_mean_scenario_rmse": float(
-                        np.mean(list(scenario_scores.values()))
+                    "macro_mean_scenario_rmse": (
+                        float(np.mean(list(scenario_scores.values())))
+                        if candidate_complete else np.inf
                     ),
+                    "trial_records": len(candidate_rows),
+                    "failed_trials": sum(not row["usable"] for row in candidate_rows),
                     **{
                         f"{name}_rmse": score
                         for name, score in scenario_scores.items()
@@ -207,6 +219,17 @@ def main() -> None:
                 }
             )
     selected = min(tuning_rows, key=lambda row: row["macro_mean_scenario_rmse"])
+    if not np.isfinite(selected["macro_mean_scenario_rmse"]):
+        OUT.mkdir(parents=True, exist_ok=True)
+        for filename, rows in (
+            ("tuning.csv", tuning_rows),
+            ("tuning_trials.csv", tuning_trial_rows),
+        ):
+            with (OUT / filename).open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        raise RuntimeError("Every adaptive-beta tuning configuration had failed trials")
     selected_threshold = float(selected["cusum_threshold"])
     selected_hold_steps = int(selected["hold_steps"])
 
@@ -232,6 +255,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for filename, rows in (
         ("tuning.csv", tuning_rows),
+        ("tuning_trials.csv", tuning_trial_rows),
         ("test_trials.csv", test_rows),
     ):
         with (OUT / filename).open("w", newline="", encoding="utf-8") as stream:
@@ -253,6 +277,7 @@ def main() -> None:
                 if row["scenario"] == scenario_name
                 and row["filter"] == filter_name
             ]
+            valid_rows = [row for row in method_rows if row["usable"]]
             summary_rows.append(
                 {
                     "scenario": scenario_name,
@@ -267,15 +292,17 @@ def main() -> None:
                         if filter_name == "RJSI-EKF adaptive-beta"
                         else ""
                     ),
-                    "trials": len(method_rows),
+                    "trials": len(valid_rows),
+                    "trial_records": len(method_rows),
+                    "failed_trials": len(method_rows) - len(valid_rows),
                     "position_rmse_mean": float(
-                        np.mean([row["position_rmse"] for row in method_rows])
-                    ),
+                        np.mean([row["position_rmse"] for row in valid_rows])
+                    ) if valid_rows else np.nan,
                     "position_rmse_sd": float(
                         np.std(
-                            [row["position_rmse"] for row in method_rows], ddof=1
+                            [row["position_rmse"] for row in valid_rows], ddof=1
                         )
-                    ),
+                    ) if len(valid_rows) > 1 else np.nan,
                     "velocity_rmse_mean": float(
                         np.mean([row["velocity_rmse"] for row in method_rows])
                     ),

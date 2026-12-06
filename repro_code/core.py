@@ -13,6 +13,7 @@ paired statistical comparisons are exact.
 Revision package for Ghalenoei & Sadoghi Yazdi, Asian Journal of Control.
 """
 import numpy as np
+import warnings
 
 # ----------------------------- benchmark constants ----------------------------
 DT = 0.1
@@ -421,37 +422,64 @@ def velocity_rmse(x_hist, xhat_hist):
     return float(np.sqrt(np.mean(err ** 2)))
 
 
+def _transition_aligned_input(d_true, dhat_hist):
+    """Align the estimate after observing y_k with the input applied at transition k."""
+    d_true = np.asarray(d_true, dtype=float)
+    dhat_hist = np.asarray(dhat_hist, dtype=float)
+    n = len(d_true)
+    if d_true.ndim != 1 or dhat_hist.ndim != 1 or len(dhat_hist) < n + 1:
+        raise ValueError("Input estimate history must contain the initial estimate and N updates")
+    return d_true, dhat_hist[1:n + 1]
+
+
 def input_rmse(d_eff, dhat_hist):
-    """sqrt(mean over k=0..N-1 of (dhat_k - d_eff_k)^2)."""
-    n = len(d_eff)
-    e = dhat_hist[:n] - d_eff[:n]
+    """RMSE between d_k and its post-y_k estimate dhat_{k+1}, k=0..N-1."""
+    d_eff, dhat = _transition_aligned_input(d_eff, dhat_hist)
+    e = dhat - d_eff
     return float(np.sqrt(np.mean(e ** 2)))
 
 
-def detection_delays(d_arr, dhat, thr=0.5, max_wait=400):
-    """For each step transition in d_arr, seconds until dhat crosses thr of the new level."""
-    d = np.asarray(d_arr)
-    dd = np.asarray(dhat)[:len(d)]
+def detection_delays(d_arr, dhat, thr=0.5, max_wait=400, reference=None):
+    """For each input step, measure time to crossing from its transition time."""
+    d, dd = _transition_aligned_input(d_arr, dhat)
+    if reference is None:
+        levels = d
+    else:
+        levels = np.asarray(reference, dtype=float)
+        if levels.ndim != 1 or len(levels) < len(d):
+            raise ValueError("Reference input must contain one value per transition")
     delays = []
     for k in range(1, len(d)):
         if d[k] != d[k - 1]:
-            old, new = d[k - 1], d[k]
+            old, new = levels[k - 1], levels[k]
+            if new == old:
+                continue
             target = old + thr * (new - old)
             for kk in range(k, min(k + max_wait, len(d))):
                 if (new >= old and dd[kk] >= target) or (new < old and dd[kk] <= target):
-                    delays.append((kk - k) * DT)
+                    delays.append((kk - k + 1) * DT)
                     break
     return delays
 
 
-def sinusoid_lag_amp(d_true, dhat):
-    """Cross-correlation lag (s, positive = estimate lags truth) and amplitude ratio."""
-    n = min(len(d_true), len(dhat))
-    a = d_true[:n] - np.mean(d_true[:n])
-    b = dhat[:n] - np.mean(dhat[:n])
+def is_step_profile(d_arr):
+    """Current step scenarios have at most ten transitions; smooth profiles do not."""
+    return int(np.count_nonzero(np.diff(np.asarray(d_arr, dtype=float)))) <= 10
+
+
+def expected_step_changes(d_arr):
+    """Count commanded nonzero input transitions for detection-rate reporting."""
+    return int(np.count_nonzero(np.diff(np.asarray(d_arr, dtype=float))))
+
+
+def sinusoid_lag_amp(d_true, dhat, max_lag_samples=200):
+    """Sample lag (positive = estimate lags truth) and amplitude ratio."""
+    a, b = _transition_aligned_input(d_true, dhat)
+    a = a - np.mean(a)
+    b = b - np.mean(b)
     full = np.correlate(b, a, mode="full")
     lags_full = np.arange(-len(a) + 1, len(a))
-    mask = np.abs(lags_full) <= 200
+    mask = np.abs(lags_full) <= max_lag_samples
     cc = full[mask]
     lf = lags_full[mask]
     lag = float(lf[np.argmax(cc)])
@@ -460,10 +488,13 @@ def sinusoid_lag_amp(d_true, dhat):
 
 
 def input_coverage(d_true, dhat, Pd_series, z=1.96):
-    """Empirical coverage of the +-z*sqrt(Pd) interval for the input estimate."""
-    n = len(d_true)
-    sd = np.sqrt(np.maximum(Pd_series[:n], 1e-300))
-    cover = np.mean(np.abs(dhat[:n] - d_true[:n]) <= z * sd)
+    """Coverage of the interval stored with each post-y_k input estimate."""
+    d_true, dhat = _transition_aligned_input(d_true, dhat)
+    Pd_series = np.asarray(Pd_series, dtype=float)
+    if Pd_series.ndim != 1 or len(Pd_series) < len(d_true) + 1:
+        raise ValueError("Input covariance history must contain the initial value and N updates")
+    sd = np.sqrt(np.maximum(Pd_series[1:len(d_true) + 1], 1e-300))
+    cover = np.mean(np.abs(dhat - d_true) <= z * sd)
     return float(cover)
 
 
@@ -502,12 +533,158 @@ class BaseFilter:
         self.p = 2 if pos_only else 3
         self.min_eig = np.inf
         self.npsd_fail = 0
+        self.completed_steps = 0
+        self.chol_failure = False
+        self.condition_warning = False
+        self.max_condition_number = 0.0
+        self.warning_log = []
+
+    def _run_steps(self, data):
+        y, Rs = data["y"], data["R_filters"]
+        self.min_eig = np.inf
+        self.npsd_fail = 0
+        self.completed_steps = 0
+        self.chol_failure = False
+        self.condition_warning = False
+        self.max_condition_number = 0.0
+        self.warning_log = []
+        for k in range(N_STEPS):
+            self.step(k, y[k], Rs[k])
+            self.completed_steps = k + 1
+
+    def record_warning(self, message):
+        if message not in self.warning_log:
+            self.warning_log.append(message)
+
+    def record_cholesky_fallback(self, message):
+        self.chol_failure = True
+        self.record_warning(message)
+
+    def check_condition(self, matrix, step, label="innovation covariance"):
+        try:
+            condition_number = float(np.linalg.cond(matrix))
+        except (np.linalg.LinAlgError, ValueError):
+            condition_number = np.inf
+        self.max_condition_number = max(
+            self.max_condition_number, condition_number
+        )
+        if not np.isfinite(condition_number) or condition_number > 1e12:
+            self.condition_warning = True
+            self.record_warning(
+                f"{label} condition number {condition_number:.6g} at step {step}"
+            )
 
     def audit(self, P):
         ev = np.linalg.eigvalsh(0.5 * (P + P.T))
         self.min_eig = min(self.min_eig, float(np.min(ev)))
         if np.min(ev) < -1e-10:
             self.npsd_fail += 1
+
+
+def run_filter_with_status(filter_instance, data):
+    """Run one filter and preserve exceptions and numerical-failure diagnostics."""
+    error = None
+    with warnings.catch_warnings(record=True) as caught_warnings:
+        warnings.simplefilter("always")
+        try:
+            result = filter_instance.run(data)
+        except Exception as exc:
+            error = exc
+            result = {
+                "xhat": getattr(filter_instance, "xh", None),
+                "dhat": (getattr(filter_instance, "dh", None)
+                         if filter_instance.estimates_input else None),
+                "Pd": getattr(filter_instance, "Pdh", None),
+                "min_eig": getattr(filter_instance, "min_eig", np.nan),
+                "npsd_fail": getattr(filter_instance, "npsd_fail", 0),
+            }
+
+    xhat = result.get("xhat")
+    dhat = result.get("dhat")
+    nonfinite_state = bool(xhat is not None and not np.isfinite(xhat).all())
+    nonfinite_input = bool(dhat is not None and not np.isfinite(dhat).all())
+    diverged = nonfinite_state or nonfinite_input
+    completed = (error is None
+                 and filter_instance.completed_steps == N_STEPS
+                 and not diverged)
+    psd_violation = bool(getattr(filter_instance, "npsd_fail", 0))
+    warning_messages = list(getattr(filter_instance, "warning_log", []))
+    warning_messages.extend(
+        f"{item.category.__name__}: {item.message}" for item in caught_warnings
+    )
+    warning_log = "; ".join(dict.fromkeys(warning_messages))
+    exception_message = str(error) if error is not None else ""
+    chol_failure = bool(getattr(filter_instance, "chol_failure", False) or
+        error is not None
+        and (
+            isinstance(error, np.linalg.LinAlgError)
+            or "cholesky" in exception_message.casefold()
+            or "downdate" in exception_message.casefold()
+        )
+    )
+    condition_warning = bool(getattr(filter_instance, "condition_warning", False) or any(
+        "condition" in str(item.message).casefold() for item in caught_warnings
+    ))
+    failure_step = None
+    if error is not None:
+        failure_step = filter_instance.completed_steps
+    elif diverged:
+        bad_rows = []
+        if nonfinite_state:
+            bad_rows.extend(
+                np.flatnonzero(~np.isfinite(xhat).all(axis=1)).tolist()
+            )
+        if nonfinite_input:
+            bad_rows.extend(np.flatnonzero(~np.isfinite(dhat)).tolist())
+        failure_step = max(0, min(bad_rows) - 1)
+
+    if error is not None:
+        status = "exception"
+    elif diverged:
+        status = "diverged"
+    elif not completed:
+        status = "incomplete"
+    elif psd_violation:
+        status = "completed_with_psd_violation"
+    else:
+        status = "completed"
+
+    diagnostics = {
+        "status": status,
+        "completed": completed,
+        "diverged": diverged,
+        "failure_step": failure_step,
+        "exception_type": type(error).__name__ if error is not None else "",
+        "exception_message": exception_message,
+        "nonfinite_state": nonfinite_state,
+        "nonfinite_input": nonfinite_input,
+        "chol_failure": chol_failure,
+        "psd_violation": psd_violation,
+        "condition_warning": condition_warning,
+        "max_condition_number": getattr(
+            filter_instance, "max_condition_number", np.nan
+        ),
+        "warning_log": warning_log,
+        "completed_steps": filter_instance.completed_steps,
+        "usable": completed,
+    }
+    return result, diagnostics
+
+
+def trajectory_for_output(result, diagnostics):
+    """Keep completed samples and mark uncomputed samples as missing."""
+    trajectory = {}
+    first_missing = int(diagnostics["completed_steps"]) + 1
+    for key in ("xhat", "dhat", "Pd"):
+        values = result.get(key)
+        if values is None:
+            trajectory[key] = None
+            continue
+        values = np.asarray(values).copy()
+        if not diagnostics["usable"]:
+            values[first_missing:] = np.nan
+        trajectory[key] = values
+    return trajectory
 
 
 class RJSIEKF(BaseFilter):
@@ -544,8 +721,12 @@ class RJSIEKF(BaseFilter):
         if robust_mode not in ("componentwise", "radial"):
             raise ValueError(f"Unknown robust innovation mode: {robust_mode}")
         self.robust_mode = robust_mode
-        if not 0.0 <= beta <= 1.0 or not beta <= beta_max <= 1.0:
-            raise ValueError("Require 0 <= beta <= beta_max <= 1")
+        if (not 0.0 <= beta <= 1.0
+                or not 0.0 <= beta_max <= 1.0
+                or (adaptive_beta and beta > beta_max)):
+            raise ValueError(
+                "Require 0 <= beta <= 1 and, when adaptive, beta <= beta_max <= 1"
+            )
         if cusum_reference < 0.0 or cusum_threshold <= 0.0:
             raise ValueError("CUSUM reference must be nonnegative and threshold positive")
         if int(adaptive_hold_steps) != adaptive_hold_steps or adaptive_hold_steps < 1:
@@ -576,6 +757,7 @@ class RJSIEKF(BaseFilter):
         self.cusum_hist = np.zeros(N_STEPS + 1)
         self.xh[0] = self.x
         self.dh[0] = self.d
+        self.Pdh[0] = self.Pd
 
     def step(self, k, yk, Rk=None):
         R = self.R if Rk is None else Rk
@@ -599,6 +781,7 @@ class RJSIEKF(BaseFilter):
         # --- innovation, gains
         nu = yk - H @ x_pred
         S = H @ Pxm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         Kx = np.linalg.solve(S, H @ Pxm).T
         Kd = np.linalg.solve(S, H @ Pxdm)
 
@@ -686,10 +869,8 @@ class RJSIEKF(BaseFilter):
         self.cusum_hist[k + 1] = self.input_change_score
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": self.dh, "Pd": self.Pdh,
                 "beta": self.beta_hist, "cusum": self.cusum_hist,
                 "min_eig": self.min_eig, "npsd_fail": self.npsd_fail}
@@ -797,6 +978,7 @@ class EKF(BaseFilter):
         Pm = F @ self.P @ F.T + Q_BASE
         nu = yk - H @ x_pred
         S = H @ Pm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         K = Pm @ H.T @ np.linalg.inv(S)
         self.x = x_pred + K @ nu
         IKH = np.eye(4) - K @ H
@@ -805,10 +987,8 @@ class EKF(BaseFilter):
         self.xh[k + 1] = self.x
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": None, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
@@ -841,6 +1021,7 @@ class HuberEKF(BaseFilter):
         Pm = F @ self.P @ F.T + Q_BASE
         nu = yk - H @ x_pred
         S = H @ Pm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         K = Pm @ H.T @ np.linalg.inv(S)
         sig = np.sqrt(np.clip(np.diag(S), 1e-12, None))
         c = np.sqrt(1.0 + (nu / (self.gamma * sig)) ** 2)
@@ -854,10 +1035,8 @@ class HuberEKF(BaseFilter):
         self.xh[k + 1] = self.x
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": None, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
@@ -886,6 +1065,7 @@ class AEKFAug(BaseFilter):
         self.Pdh = np.zeros(N_STEPS + 1)
         self.xh[0] = self.x
         self.dh[0] = self.d
+        self.Pdh[0] = self.Pd
 
     def step(self, k, yk, Rk=None):
         R = self.R if Rk is None else Rk
@@ -899,6 +1079,7 @@ class AEKFAug(BaseFilter):
         Pdm = self.Pd + self.Qd
         nu = yk - H @ x_pred
         S = H @ Pxm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         Sinv = np.linalg.inv(S)
         Kx = Pxm @ H.T @ Sinv
         Kd = Pxdm @ H.T @ Sinv
@@ -927,10 +1108,8 @@ class AEKFAug(BaseFilter):
         self.Pdh[k + 1] = self.Pd
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": self.dh, "Pd": self.Pdh,
                 "min_eig": self.min_eig, "npsd_fail": self.npsd_fail}
 
@@ -979,6 +1158,7 @@ class TSUMV(BaseFilter):
         Pdm = self.Pd + self.Qd
         nu = yk - H @ x_pred
         Sstar = H @ Pxm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(Sstar, k, "stage-1 innovation covariance")
         Sinv = np.linalg.inv(Sstar)
         Kstar = Pxm @ H.T @ Sinv          # stage-1 state gain (Bayesian)
         g = H @ G
@@ -1012,10 +1192,8 @@ class TSUMV(BaseFilter):
         self.dh[k + 1] = self.d
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": self.dh, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
@@ -1059,10 +1237,12 @@ class MUIEKF(BaseFilter):
         Pdm = self.Pd + self.Qd
         nu = yk - H @ x_pred
         S = H @ Pxm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         Sinv = np.linalg.inv(S)
         Kx = Pxm @ H.T @ Sinv
         # prior-free (regularized) MVU gain from the input-free innovation covariance S_x
         Sx = H @ (Pxm - np.outer(G, G) * self.Pd) @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(Sx, k, "input-free innovation covariance")
         Sxinv = np.linalg.inv(Sx)
         g = H @ G
         a_star = g @ Sxinv @ g
@@ -1093,10 +1273,8 @@ class MUIEKF(BaseFilter):
         self.dh[k + 1] = self.d
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": self.dh, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
@@ -1128,6 +1306,7 @@ class MCEKF(BaseFilter):
         Pm = F @ self.P @ F.T + Q_BASE
         nu = yk - H @ x_pred
         S = H @ Pm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         K = Pm @ H.T @ np.linalg.inv(S)
         w = np.exp(-(nu ** 2) / (2 * self.sigma_mcc ** 2))
         self.x = x_pred + K @ (w * nu)
@@ -1137,16 +1316,14 @@ class MCEKF(BaseFilter):
         self.xh[k + 1] = self.x
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": None, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
 
 # --------------------------------- UKF family ----------------------------------
-def _safe_cholesky(P):
+def _safe_cholesky(P, diagnostics=None, label="covariance"):
     """Cholesky with escalating diagonal jitter; robust to loss of PSD at large
     covariance scales (long prediction-only stretches). Falls back to the
     closest PSD reconstruction via eigendecomposition if needed."""
@@ -1154,11 +1331,23 @@ def _safe_cholesky(P):
     A = 0.5 * (P + P.T)
     for jit in (0.0, 1e-12, 1e-9, 1e-6, 1e-4, 1e-2):
         try:
-            return np.linalg.cholesky(A + jit * np.trace(A) / n * np.eye(n) + 1e-300 * np.eye(n))
+            factor = np.linalg.cholesky(
+                A + jit * np.trace(A) / n * np.eye(n)
+                + 1e-300 * np.eye(n)
+            )
+            if jit and diagnostics is not None:
+                diagnostics.record_cholesky_fallback(
+                    f"{label} Cholesky required relative jitter {jit:g}"
+                )
+            return factor
         except np.linalg.LinAlgError:
             continue
     w, V = np.linalg.eigh(A)
     w = np.maximum(w, np.maximum(w.max(), 0.0) * 1e-12 + 1e-300)
+    if diagnostics is not None:
+        diagnostics.record_cholesky_fallback(
+            f"{label} Cholesky required eigenvalue projection"
+        )
     return np.linalg.cholesky(V @ np.diag(w) @ V.T)
 
 
@@ -1192,7 +1381,7 @@ class UKF(BaseFilter):
 
     def _sigmas(self, x, P):
         n = 4
-        S = _safe_cholesky(P)
+        S = _safe_cholesky(P, self, "UKF state covariance")
         c = np.sqrt(n + self.lam)
         pts = np.zeros((2 * n + 1, n))
         pts[0] = x
@@ -1222,10 +1411,8 @@ class UKF(BaseFilter):
         self.xh[k + 1] = self.x
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": None, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 
@@ -1312,13 +1499,17 @@ class SRUKF(BaseFilter):
         u0 = np.sqrt(abs(w0)) * (Xp[0] - xm)
         try:
             Sm = cholupdate(Sm, u0, 1.0 if w0 >= 0 else -1.0)
-        except Exception:
+        except (np.linalg.LinAlgError, ValueError):
+            self.record_cholesky_fallback(
+                f"SR-UKF central sigma-point update fallback at step {k}"
+            )
             Pm = dX.T @ (self.Wc[1:, None] * dX) + w0 * np.outer(Xp[0] - xm, Xp[0] - xm) + Q_BASE
-            Sm = _safe_cholesky(Pm)
+            Sm = _safe_cholesky(Pm, self, "SR-UKF predicted covariance")
         self.Sx = Sm
         self.x = xm
         Pm = Sm @ Sm.T
         S = H @ Pm @ H.T + R + EPS * np.eye(self.p)
+        self.check_condition(S, k)
         K = Pm @ H.T @ np.linalg.inv(S)
         nu = yk - H @ xm
         self.x = xm + K @ nu
@@ -1329,22 +1520,23 @@ class SRUKF(BaseFilter):
         for j in range(self.p):
             try:
                 Sx_try = cholupdate(Sx_try, U[:, j], -1.0)
-            except Exception:
+            except (np.linalg.LinAlgError, ValueError):
+                self.record_cholesky_fallback(
+                    f"SR-UKF measurement downdate fallback at step {k}"
+                )
                 ok = False
                 break
         if ok:
             self.Sx = Sx_try
         else:
             Pp = Sm @ Sm.T - U @ U.T
-            self.Sx = _safe_cholesky(Pp)
+            self.Sx = _safe_cholesky(Pp, self, "SR-UKF posterior covariance")
         self.audit(self.Sx @ self.Sx.T)
         self.xh[k + 1] = self.x
 
     def run(self, data):
-        y, Rs = data["y"], data["R_filters"]
         self.reset()
-        for k in range(N_STEPS):
-            self.step(k, y[k], Rs[k])
+        self._run_steps(data)
         return {"xhat": self.xh, "dhat": None, "min_eig": self.min_eig,
                 "npsd_fail": self.npsd_fail}
 

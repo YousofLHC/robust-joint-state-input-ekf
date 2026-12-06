@@ -12,7 +12,9 @@ import sys
 import multiprocessing as mp
 from core import (simulate_plant, position_rmse, velocity_rmse, input_rmse,
                   detection_delays, sinusoid_lag_amp, input_coverage, make_filter,
-                  build_scenarios, MAIN_SCENARIOS, N_STEPS, DT)
+                  build_scenarios, is_step_profile, run_filter_with_status,
+                  trajectory_for_output, expected_step_changes,
+                  MAIN_SCENARIOS, N_STEPS, DT)
 
 BASE_SEED = 20260719
 N_TRIALS = 30
@@ -48,50 +50,62 @@ def run_trial(args):
     traj_out = {}
     for mname in METHODS:
         fl = make_filter(mname, pos_only=pos_only, qd=QD, beta=BETA)
-        try:
-            res = fl.run(data)
-        except Exception:
-            # numerical divergence: freeze the estimate at its last valid value
-            xh = fl.xh
-            good = np.where(~np.all(xh == 0.0, axis=1))[0]
-            if len(good) > 0 and len(good) < xh.shape[0]:
-                xh[len(good):] = xh[len(good) - 1]
-            res = {"xhat": xh, "dhat": getattr(fl, "dh", None),
-                   "Pd": getattr(fl, "Pdh", None), "min_eig": fl.min_eig,
-                   "npsd_fail": fl.npsd_fail + 1}
-        pos = position_rmse(data["x_hist"], res["xhat"])
+        res, diagnostics = run_filter_with_status(fl, data)
         row = {"scenario": scen_name, "trial": trial, "method": mname,
-               "pos_rmse": pos, "vel_rmse": velocity_rmse(data["x_hist"], res["xhat"]),
+               "pos_rmse": np.nan, "vel_rmse": np.nan,
                "psd_fail": res["npsd_fail"],
                "min_eig": res["min_eig"], "estimates_input": int(fl.estimates_input)}
+        row.update(diagnostics)
+        if diagnostics["usable"]:
+            row["pos_rmse"] = position_rmse(data["x_hist"], res["xhat"])
+            row["vel_rmse"] = velocity_rmse(data["x_hist"], res["xhat"])
         if fl.estimates_input:
+            row.update({"in_rmse": np.nan, "delay_med": np.nan,
+                        "delay_mean": np.nan, "n_changes": 0,
+                        "n_changes_expected": (
+                            expected_step_changes(d_arr)
+                            if is_step_profile(d_arr) else 0
+                        ),
+                        "detection_rate": np.nan,
+                        "plateau_mean": np.nan, "lag_s": np.nan,
+                        "amp_ratio": np.nan, "in_cov95": np.nan})
+            if not diagnostics["usable"]:
+                rows.append(row)
+                if trial == 0:
+                    traj_out[mname] = trajectory_for_output(res, diagnostics)
+                continue
             dh = res["dhat"]
             row["in_rmse"] = input_rmse(data["d_phys"], dh)
             # detection delay
-            dl = detection_delays(d_arr, dh)
+            dl = (detection_delays(d_arr, dh, reference=data["d_phys"])
+                  if is_step_profile(d_arr) else [])
             if dl:
                 row["delay_med"] = float(np.median(dl))
                 row["delay_mean"] = float(np.mean(dl))
                 row["n_changes"] = len(dl)
+            if row["n_changes_expected"]:
+                row["detection_rate"] = (
+                    row["n_changes"] / row["n_changes_expected"]
+                )
             # plateau ratios
             if scen_name in PLATEAU_SPECS:
                 ratios = []
-                for (t0, t1, lv) in PLATEAU_SPECS[scen_name]:
+                for (t0, t1, _) in PLATEAU_SPECS[scen_name]:
                     i0, i1 = int(t0 / DT), int(t1 / DT)
-                    ratios.append(float(np.mean(dh[i0:i1]) / lv))
+                    ratios.append(float(np.mean(dh[i0 + 1:i1 + 1]) /
+                                        np.mean(data["d_phys"][i0:i1])))
                 row["plateau_mean"] = float(np.mean(ratios))
             if scen_name in SIN_SCEN:
-                lag, amp = sinusoid_lag_amp(data["d_eff"], dh)
-                row["lag_s"] = lag * 0  # lags are in steps; convert below
+                max_lag = 50 if scen_name in {"Sinusoid", "GainMismatch"} else 200
+                lag, amp = sinusoid_lag_amp(data["d_phys"], dh, max_lag)
+                row["lag_s"] = lag * DT
                 row["amp_ratio"] = amp
             if "Pd" in res:
-                row["in_cov95"] = input_coverage(data["d_eff"], dh, res["Pd"])
+                row["in_cov95"] = input_coverage(data["d_phys"], dh, res["Pd"])
         rows.append(row)
         if trial == 0:
-            traj_out[mname] = {"xhat": res["xhat"], "dhat": res.get("dhat"),
-                               "Pd": res.get("Pd")}
+            traj_out[mname] = trajectory_for_output(res, diagnostics)
     if trial == 0:
-        lag_steps = None
         np.savez_compressed(
             os.path.join(TRAJ, f"{scen_name}.npz"),
             x_true=data["x_hist"], y=data["y"], d_eff=data["d_eff"],
@@ -121,9 +135,14 @@ def main():
             if (i + 1) % 30 == 0:
                 print(f"  {i+1}/{len(jobs)} trials done", flush=True)
 
-    fields = ["scenario", "trial", "method", "estimates_input", "pos_rmse",
+    fields = ["scenario", "trial", "method", "estimates_input", "status",
+              "completed", "diverged", "failure_step", "exception_type",
+              "exception_message", "nonfinite_state", "nonfinite_input",
+              "chol_failure", "psd_violation", "condition_warning", "warning_log",
+              "max_condition_number", "completed_steps", "usable", "pos_rmse",
               "vel_rmse", "in_rmse", "delay_med", "delay_mean", "n_changes",
-              "plateau_mean", "lag_s", "amp_ratio", "in_cov95", "psd_fail",
+              "n_changes_expected", "detection_rate", "plateau_mean", "lag_s",
+              "amp_ratio", "in_cov95", "psd_fail",
               "min_eig"]
     out = os.path.join(RESULTS, f"main_trials_{i0}_{i1}.csv")
     with open(out, "w", newline="") as f:
