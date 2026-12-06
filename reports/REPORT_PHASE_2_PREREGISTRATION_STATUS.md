@@ -2,7 +2,7 @@
 
 **Status:** Preflight implementation complete; confirmatory execution is not authorized.
 **Branch:** `audit/phase-2-power-pilot-20261206`  
-**Prior committed revision:** `80ea2d9` (`Draft Phase 2 confirmation protocol and registry`). Current preflight package is assembled; commit/tag and frozen-runner preflight remain.
+**Prior committed revision:** `bb7e1cf` (`Freeze Phase 2 confirmatory preflight package`). A Git line-ending warning was then identified, so LF attributes and the hash manifest are being corrected before final commit/tag.
 **User decision:** Proceed with the conservative pilot-SD upper-bound planning rule: 2,566 independent profile/cell replicates in each of four cells. This authorizes protocol preparation only, not running the confirmatory experiment.
 
 ## Completed and preserved
@@ -19,7 +19,7 @@
 5. Generated the seed/profile registry only: 10,264 rows (2,566 per cell), 2,034,147 bytes, SHA-256 `B96BE70C10EC90059DEBBE9C01B2791056A4048C4BFBE287F590DCC9E84F2585`. It includes planned input profiles and RNG seeds, not observations. Deterministic byte-for-byte regeneration passed.
 6. Added `repro_code/phase2_confirmatory_config.json`, a gated runner (`run_phase2_confirmatory.py`), analysis script (`analyze_phase2_confirmatory.py`), hash-manifest builder (`build_phase2_manifest.py`), and synthetic-data tests. The runner requires the frozen protocol tag, verified hashes, a clean worktree (except documented run outputs for resume), a command-line execution switch, and a separate explicit authorization environment value. No execution authorization was set.
 7. Analysis tests cover Holm adjustment, primary/secondary endpoints, equivalence/non-inferiority outputs, failed/incomplete pairs, and guard behavior. Failed primary pairs block inferential claims for that cell; missing contrasts are conservatively assigned p=1 for the frozen Holm family.
-8. Generated and checked `protocols/phase2_confirmatory_manifest.json`; it hashes 15 frozen inputs including code, tests, protocol, configuration, and the 10,264-row seed registry.
+8. Generated and checked `protocols/phase2_confirmatory_manifest.json`; after adding explicit LF attributes for cross-platform reproducibility, the manifest is being refreshed to hash 16 frozen inputs including code, tests, protocol, configuration, line-ending policy, and the 10,264-row seed registry.
 
 ## Files included in this progress checkpoint
 
@@ -33,9 +33,10 @@
 - `repro_code/build_phase2_manifest.py`
 - `data/phase2_confirmatory_seed_registry.csv`
 - `protocols/phase2_confirmatory_manifest.json`
+- `.gitattributes` (added in the line-ending correction)
 - `reports/REPORT_PHASE_2_PREREGISTRATION_STATUS.md`
 
-The files above are the preflight package pending commit/tag and frozen-runner preflight. No confirmatory observations or estimator run has been created. The tagged protocol itself has not yet been frozen.
+The files above are the preflight package pending manifest refresh, commit/tag, and frozen-runner preflight. No confirmatory observations or estimator run has been created. The tagged protocol itself has not yet been frozen.
 
 ## Verification performed
 

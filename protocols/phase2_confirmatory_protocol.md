@@ -97,6 +97,7 @@ Protocol-development environment observed: Windows 11 (build 22621), 12th Gen In
 The protocol freeze must include:
 
 - this protocol;
+- `.gitattributes` enforcing LF for hashed text files across platforms;
 - `repro_code/phase2_confirmatory_config.json`;
 - the registry generator and committed seed registry;
 - the guarded confirmatory runner;

@@ -15,6 +15,7 @@ MANIFEST_PATH = (
     REPO_ROOT / "protocols" / "phase2_confirmatory_manifest.json"
 )
 FROZEN_FILES = (
+    ".gitattributes",
     "protocols/phase2_confirmatory_protocol.md",
     "repro_code/core.py",
     "repro_code/run_phase2_power_pilot.py",
@@ -61,17 +62,21 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true",
                       help="write the manifest only if it does not exist")
+    mode.add_argument("--refresh", action="store_true",
+                      help="replace a pre-freeze manifest after input changes")
     mode.add_argument("--check", action="store_true",
                       help="compare current frozen inputs against the manifest")
     args = parser.parse_args()
     expected = expected_manifest()
 
-    if args.write:
+    if args.write or args.refresh:
         MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with MANIFEST_PATH.open("x", encoding="utf-8", newline="\n") as stream:
+        mode = "x" if args.write else "w"
+        with MANIFEST_PATH.open(mode, encoding="utf-8", newline="\n") as stream:
             json.dump(expected, stream, indent=2, sort_keys=True)
             stream.write("\n")
-        print(f"Wrote manifest: {MANIFEST_PATH}")
+        action = "Wrote" if args.write else "Refreshed"
+        print(f"{action} manifest: {MANIFEST_PATH}")
         return
 
     actual = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
